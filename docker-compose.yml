@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  postgres:
+    container_name: full-butor-db
+    image: postgres:16-alpine  # Az Alpine verzió sokkal kisebb méretű, gyorsabb
+    restart: unless-stopped
+    env_file: .env             # Biztonság: jelszavakat NEM írunk ide!
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME}
+      POSTGRES_USER: ${DATABASE_USERNAME}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+    ports:
+      - "5432:5432"            # A saját géped 5432-es portját rákötjük a konténerére
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data # Perzisztencia: az adatok megmaradnak újraindítás után is
