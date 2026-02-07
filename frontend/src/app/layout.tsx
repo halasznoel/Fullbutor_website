@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "./components/Navbar"; // 1. Itt importáljuk
-import Footer from "./components/Footer";
+import Navbar from "./components/Navbar";
+
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Full Bútor Kft.",
-  description: "Egyedi bútorok gyártása",
+  description: "Egyedi bútorgyártás",
 };
 
 export default function RootLayout({
@@ -15,13 +17,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="hu">
-      <body className="antialiased bg-gray-50 text-gray-900">
-        
-        {/* 2. Itt jelenítjük meg a menüt minden oldal tetején */}
+      <body className={inter.className}>
         <Navbar />
         {children}
-        <Footer />
-        
       </body>
     </html>
   );

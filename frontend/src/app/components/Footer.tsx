@@ -1,44 +1,41 @@
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
+interface FooterProps {
+  data: {
+    site_title: string;
+    navbar_button_text: string;
+    footer_description: string;
+    footer_address: string;
+    footer_phone: string;
+    footer_email: string;
+  }
+}
+export default function Footer({ data }: FooterProps) {
   return (
-    <footer className="bg-gray-900 text-gray-300 py-10 mt-20">
-      <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <footer className="bg-gray-900 text-white py-16">
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12">
         
-        {/* Céginfó */}
+        {/* Bal oldal: Cím és Leírás */}
         <div>
-          <h3 className="text-xl font-bold text-white mb-4">Full Bútor Kft.</h3>
-          <p className="text-sm leading-relaxed">
-            Egyedi bútorok tervezése és kivitelezése prémium minőségben, 
-            az Ön igényeire szabva.
+          <h2 className="text-2xl font-bold mb-6">
+             {/* Megint a biztonsági ellenőrzés: data?.mezo */}
+             {data?.site_title}
+          </h2>
+          <p className="text-gray-400 leading-relaxed max-w-sm">
+            {data?.footer_description}
           </p>
         </div>
 
-        {/* Gyorslinkek */}
-        <div>
-          <h3 className="text-lg font-bold text-white mb-4">Információk</h3>
-          <ul className="space-y-2 text-sm">
-            <li><a href="#" className="hover:text-white transition-colors">Rólunk</a></li>
-            <li><a href="#" className="hover:text-white transition-colors">Kapcsolat</a></li>
-            <li><a href="#" className="hover:text-white transition-colors">Adatvédelmi tájékoztató</a></li>
-          </ul>
-        </div>
-
-        {/* Kapcsolat */}
-        <div>
-          <h3 className="text-lg font-bold text-white mb-4">Elérhetőség</h3>
-          <ul className="space-y-2 text-sm">
-            <li>📍 1234 Budapest, Bútor u. 1.</li>
-            <li>📞 +36 30 123 4567</li>
-            <li>✉️ info@fullbutor.hu</li>
-          </ul>
+        {/* Jobb oldal: Kapcsolat */}
+        <div className="flex flex-col gap-4 text-gray-400">
+          <h3 className="text-white font-bold mb-2">Kapcsolat</h3>
+          <p>📍 {data?.footer_address}</p>
+          <p>📞 {data?.footer_phone}</p>
+          <p>✉️ {data?.footer_email}</p>
         </div>
 
       </div>
       
-      {/* Copyright sáv */}
-      <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
-        <p>© {currentYear} Full Bútor Kft. Minden jog fenntartva.</p>
+      <div className="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+        &copy; 2024 {data?.site_title}. Minden jog fenntartva.
       </div>
     </footer>
   );

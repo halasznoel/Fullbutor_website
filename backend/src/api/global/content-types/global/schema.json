@@ -1,0 +1,35 @@
+{
+  "kind": "singleType",
+  "collectionName": "globals",
+  "info": {
+    "singularName": "global",
+    "pluralName": "globals",
+    "displayName": "Global"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "site_title": {
+      "type": "string"
+    },
+    "footer_description": {
+      "type": "text"
+    },
+    "footer_address": {
+      "type": "string"
+    },
+    "footer_phone": {
+      "type": "string"
+    },
+    "footer_email": {
+      "type": "string"
+    },
+    "menu_items": {
+      "type": "component",
+      "component": "elements.link",
+      "repeatable": true
+    }
+  }
+}

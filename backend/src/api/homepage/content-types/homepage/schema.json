@@ -1,0 +1,56 @@
+{
+  "kind": "singleType",
+  "collectionName": "homepages",
+  "info": {
+    "singularName": "homepage",
+    "pluralName": "homepages",
+    "displayName": "Homepage"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "hero_title": {
+      "type": "string"
+    },
+    "hero_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "stats_number": {
+      "type": "string"
+    },
+    "stats_text": {
+      "type": "text"
+    },
+    "hero_box_left_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "hero_box_left_text": {
+      "type": "string"
+    },
+    "hero_box_right_title": {
+      "type": "string"
+    },
+    "hero_box_right_subtitle": {
+      "type": "string"
+    },
+    "hero_box_right_button_text": {
+      "type": "string"
+    }
+  }
+}
