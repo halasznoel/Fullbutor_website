@@ -38,17 +38,22 @@ export default function Navbar() {
       }}
       animate={hidden ? "hidden" : "visible"}
       transition={{ duration: 0.35, ease: "easeInOut" }}
-      className="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-100"
+      className="fixed top-0 w-full bg-[#f9f9f9]/70 backdrop-blur-[10px] z-50 border-b border-gray-100"
     >
       <div className="max-w-[1600px] mx-auto px-6 h-20 flex items-center justify-between">
         
         {/* 1. BAL OLDAL: LOGÓ */}
-        <Link href="/" className="text-2xl font-bold text-gray-900">
-          Full Bútor Kft.
-        </Link>
+        {/* A z-10 biztosítja, hogy kattintható maradjon */}
+        <div className="flex-shrink-0 z-10">
+          <Link href="/">
+            {/* Nagyobb lett a kép (h-16) és kivettük a szöveget */}
+            <img src="/logo.jpg" alt="Full Bútor Logó" className="h-16 w-auto object-contain" />
+          </Link>
+        </div>
 
-        {/* 2. KÖZÉP: MENÜPONTOK (Asztali nézetben) */}
-        <div className="hidden md:flex items-center gap-8">
+        {/* 2. KÖZÉP: MENÜPONTOK */}
+        {/* Itt a varázslat: absolute left-1/2 -translate-x-1/2 (Tökéletes középre húzás) */}
+        <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
           {navLinks.map((link) => (
             <Link 
               key={link.name} 

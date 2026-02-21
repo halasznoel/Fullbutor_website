@@ -17,8 +17,6 @@ export default function Hero({ data }: { data: any }) {
     : "https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=2768&auto=format&fit=crop";
 
   // --- 2. KIS KÉP LOGIKA (ÚJ!) ---
-  // ⚠️ FONTOS: Ellenőrizd a Strapiban, mi a mező neve! 
-  // Én itt 'small_image'-nek hívtam, de lehet, hogy nálad más (pl. 'secondary_image').
   const smallImageRaw = data?.hero_box_left_image || null;
   
   const smallImageUrl = smallImageRaw?.url
@@ -47,7 +45,7 @@ export default function Hero({ data }: { data: any }) {
   };
 
   return (
-    <section className="min-h-screen bg-white pt-24 pb-6 px-4 md:px-6 flex flex-col">
+    <section className="min-h-screen bg-[#f9f9f9] pt-24 pb-6 px-4 md:px-6 flex flex-col">
       <motion.div 
         className="flex-1 grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-4 h-full w-full max-w-[1600px] mx-auto"
         variants={containerVariants}

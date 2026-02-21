@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+// 1. Kicseréljük az Inter-t Poppins-ra
+import { Poppins } from "next/font/google"; 
 import "./globals.css";
 import Navbar from "./components/Navbar";
 
-const inter = Inter({ subsets: ["latin"] });
+// 2. Beállítjuk a Poppins betűtípust (vastagságok és magyar ékezetek támogatása)
+const poppins = Poppins({ 
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600", "700"], 
+});
 
 export const metadata: Metadata = {
   title: "Full Bútor Kft.",
@@ -17,7 +22,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="hu">
-      <body className={inter.className}>
+      {/* 3. Itt mondjuk meg a body-nak, hogy a poppins.className-t használja */}
+      <body className={poppins.className}>
         <Navbar />
         {children}
       </body>
