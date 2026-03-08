@@ -59,16 +59,20 @@ export default function Hero({ data }: { data: any }) {
           className="relative md:col-span-2 md:row-span-2 rounded-3xl overflow-hidden group bg-gray-100 min-h-[400px] md:min-h-auto"
         >
           {imageUrl && (
-            <Image
-              src={imageUrl}
-              alt="Konyhabútor inspiráció"
-              fill
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-              unoptimized={true} // Helyi fejlesztéshez kötelező
-            />
+            <>
+              <Image
+                src={imageUrl}
+                alt="Konyhabútor inspiráció"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105 z-0"
+                unoptimized={true}
+              />
+              <Link
+                href="/referenciak" className="absolute inset-0 z-10"></Link>
+            </>
           )}
           
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-8 md:p-12">
+          <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-8 md:p-12 pointer-events-none">
             <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 leading-tight">
               {data?.hero_title || "A bútor lelke \n nálunk születik..."}
             </h1>
@@ -109,15 +113,19 @@ export default function Hero({ data }: { data: any }) {
           className="relative rounded-3xl overflow-hidden min-h-[250px] group bg-gray-100"
         >
           {smallImageUrl && (
-            <Image
-              src={smallImageUrl}
-              alt="Irodabútor részlet"
-              fill
-              className="object-cover transition-transform duration-700 group-hover:scale-110"
-              unoptimized={true}
-            />
+            <>
+              <Image
+                src={smallImageUrl}
+                alt="Irodabútor részlet"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-110 z-0"
+                unoptimized={true}
+              />
+              <Link
+                  href="/referenciak" className="absolute inset-0 z-10"></Link>
+            </>
           )}
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
             <Link href="/referenciak" className="text-white font-medium text-lg border border-white/50 px-6 py-2 rounded-full backdrop-blur-sm">
               Részletek
             </Link>

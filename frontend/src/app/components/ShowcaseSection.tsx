@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { section } from "framer-motion/m";
 
 export default function ShowcaseSection() {
     const targetRef = useRef(null);

@@ -1,56 +1,63 @@
-import Image from "next/image";
-import Link from "next/link";
 import Hero from "./components/Hero"; 
 import IntroSection from "./components/IntroSection";
 import ShowcaseSection from "./components/ShowcaseSection";
 import StatementSection from "./components/StatementSection";
+import GallerySection from "./components/GallerySection"; // Javítva a név
+import ContactSection from "./components/ContactSection";
+import Footer from "./components/Footer";
 
-interface Service {
-  id: number;
-  documentId: string;
-  title: string;
-  slug: string;
-  description: any;
-  cover: {
-    url: string;
-  };
-}
+// Környezeti változó ellenőrzése a fájl szintjén
+const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
 
-// 1. VISSZATESSZÜK AZ ADATLEKÉRÉST A FŐOLDALHOZ
 async function getHomepage() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/homepage?populate=*`, {
-    cache: 'no-store'
-  });
-  if (!res.ok) throw new Error('Hiba a főoldal adatainak lekérésekor');
-  return res.json();
+  if (!STRAPI_URL) return null; // Megelőzzük a "fetch failed" hibát
+  
+  try {
+    const res = await fetch(`${STRAPI_URL}/api/homepage?populate=*`, {
+      cache: 'no-store'
+    });
+    if (!res.ok) return null;
+    return res.json();
+  } catch (error) {
+    console.error("Főoldal lekérési hiba:", error);
+    return null;
+  }
 }
 
 async function getServices() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/services?populate=*`, {
-    cache: 'no-store' 
-  });
-  if (!res.ok) throw new Error('Hiba történt a szolgáltatások lekérésekor');
-  return res.json();
+  if (!STRAPI_URL) return { data: [] };
+
+  try {
+    const res = await fetch(`${STRAPI_URL}/api/services?populate=*`, {
+      cache: 'no-store' 
+    });
+    if (!res.ok) return { data: [] };
+    return res.json();
+  } catch (error) {
+    console.error("Szolgáltatások lekérési hiba:", error);
+    return { data: [] };
+  }
 }
 
 export default async function Home() {
-  const servicesData = await getServices();
-  const services = servicesData.data;
-  
-  // 2. LEKÉRJÜK A HERO ADATAIT IS
-  const homeData = await getHomepage();
-  const heroData = homeData.data;
-  
-  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
+  // Párhuzamos lekérés az optimális sebességért
+  const [servicesData, homeData] = await Promise.all([
+    getServices(),
+    getHomepage()
+  ]);
+
+  const services = servicesData?.data || [];
+  const heroData = homeData?.data || null;
 
   return (
     <main className="min-h-screen bg-gray-50">
-      
-      {/* 3. ÁTADJUK AZ ADATOT A KOMPONENSNEK (data={heroData}) */}
       <Hero data={heroData} />
       <IntroSection />
       <ShowcaseSection />
       <StatementSection />
+      <GallerySection />
+      <ContactSection />
+      <Footer services={services} strapiUrl={STRAPI_URL} />
     </main>
   );
 }
