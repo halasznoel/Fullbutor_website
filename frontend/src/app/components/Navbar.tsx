@@ -24,7 +24,7 @@ export default function Navbar() {
   });
 
   const navLinks = [
-    { name: "Rólunk", href: "/#rolunk" },
+    { name: "Rólunk", href: "/rolunk" },
     { name: "Szolgáltatások", href: "/#szolgaltatasok" },
     { name: "Kivitelezés", href: "/kivitelezes" }, // Ha van ilyen oldal
     { name: "Referenciák", href: "/referenciak" },

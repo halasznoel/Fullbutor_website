@@ -18,6 +18,8 @@ interface FooterProps {
     };
     copyright_text?: string;
   };
+  services?: any[]; // Ez javítja ki a hibát
+  strapiUrl?: string; // Ezt is passzolod a page.tsx-ben
 }
 
 export default function Footer({ data }: FooterProps) {

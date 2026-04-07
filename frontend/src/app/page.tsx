@@ -6,6 +6,7 @@ import GallerySection from "./components/GallerySection"; // Javítva a név
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 
+
 // Környezeti változó ellenőrzése a fájl szintjén
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
 
