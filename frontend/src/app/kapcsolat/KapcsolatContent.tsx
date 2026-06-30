@@ -38,7 +38,7 @@ export default function ContactPage() {
         
         {/* CÍM ANIMÁCIÓJA */}
         <motion.h1 
-          variants={itemVariants}
+          variants={itemVariants as any}
           className="text-4xl md:text-5xl font-light text-gray-900 mb-12"
         >
           Kapcsolatfelvétel
@@ -49,7 +49,7 @@ export default function ContactPage() {
           {/* 1. ELÉRHETŐSÉGEK LISTA */}
           <div className="space-y-8">
             <motion.p 
-              variants={itemVariants}
+              variants={itemVariants as any}
               className="text-xl text-gray-600 font-light mb-8"
             >
               Kérdése van? Szeretne árajánlatot kérni? <br />
@@ -57,7 +57,7 @@ export default function ContactPage() {
             </motion.p>
 
             {/* Cím */}
-            <motion.div variants={itemVariants} className="flex items-start gap-4">
+            <motion.div variants={itemVariants as any} className="flex items-start gap-4">
               <div className="bg-gray-100 p-3 rounded-full text-gray-800">
                 <MapPin size={24} strokeWidth={1.5} />
               </div>
@@ -70,7 +70,7 @@ export default function ContactPage() {
             </motion.div>
 
             {/* Telefon */}
-            <motion.div variants={itemVariants} className="flex items-start gap-4">
+            <motion.div variants={itemVariants as any} className="flex items-start gap-4">
               <div className="bg-gray-100 p-3 rounded-full text-gray-800">
                 <Phone size={24} strokeWidth={1.5} />
               </div>
@@ -85,7 +85,7 @@ export default function ContactPage() {
             </motion.div>
 
             {/* Email */}
-            <motion.div variants={itemVariants} className="flex items-start gap-4">
+            <motion.div variants={itemVariants as any} className="flex items-start gap-4">
               <div className="bg-gray-100 p-3 rounded-full text-gray-800">
                 <Mail size={24} strokeWidth={1.5} />
               </div>
@@ -100,7 +100,7 @@ export default function ContactPage() {
             </motion.div>
 
             {/* Facebook */}
-            <motion.div variants={itemVariants} className="flex items-start gap-4">
+            <motion.div  variants={itemVariants as any} className="flex items-start gap-4">
               <div className="bg-gray-100 p-3 rounded-full text-gray-800">
                 <FacebookIcon size={24} strokeWidth={1.5} />
               </div>
@@ -118,7 +118,7 @@ export default function ContactPage() {
 
           {/* 2. TÉRKÉP ANIMÁCIÓJA */}
           <motion.div 
-            variants={itemVariants}
+            variants={itemVariants as any}
             className="h-[400px] w-full bg-gray-200 rounded-2xl overflow-hidden shadow-sm"
           >
             <iframe 

@@ -25,8 +25,8 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Rólunk", href: "/rolunk" },
-    { name: "Szolgáltatások", href: "/#szolgaltatasok" },
-    { name: "Kivitelezés", href: "/kivitelezes" }, // Ha van ilyen oldal
+    { name: "Szolgáltatások", href: "/szolgaltatasok" },
+    { name: "Kivitelezés", href: "/kivitelezes" },
     { name: "Referenciák", href: "/referenciak" },
   ];
 

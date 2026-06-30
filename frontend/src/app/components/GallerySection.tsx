@@ -6,22 +6,22 @@ import Image from "next/image";
 // Az adatstruktúra bővítése: a képek mellé címeket és leírásokat rendelünk 
 const slides = [
   {
-    src: "/GallerySection/nagykep1.jpg",
+    src: "/images/GallerySection/nagykep1.jpg",
     title: "Minimalista Design",
     description: "A letisztult formák és a funkcionalitás tökéletes egyensúlya minden konyhában."
   },
   {
-    src: "/GallerySection/nagykep2.jpg",
+    src: "/images/GallerySection/nagykep2.jpg",
     title: "Prémium Alapanyagok",
     description: "Válogatott faanyagok és tartós felületek, melyek évtizedekig kiszolgálják Önt."
   },
   {
-    src: "/GallerySection/nagykep3.jpg",
+    src: "/images/GallerySection/nagykep3.jpg",
     title: "Egyedi Megoldások",
     description: "Nincs két egyforma otthon. Minden centimétert az Ön igényeihez igazítunk."
   },
   {
-    src: "/GallerySection/nagykep4.jpg",
+    src: "/images/GallerySection/nagykep4.jpg",
     title: "Modern Technológia",
     description: "Precíziós gyártási folyamatok a legapróbb részletektől a teljes kivitelezésig."
   }

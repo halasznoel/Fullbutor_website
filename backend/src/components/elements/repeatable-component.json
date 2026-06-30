@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_elements_repeatable_components",
+  "info": {
+    "displayName": "Repeatable component"
+  },
+  "options": {},
+  "attributes": {
+    "processSteps": {
+      "type": "component",
+      "component": "elements.process-steps",
+      "repeatable": true
+    },
+    "partners": {
+      "type": "component",
+      "component": "elements.partners",
+      "repeatable": true
+    },
+    "valueProps": {
+      "type": "component",
+      "component": "elements.value-props",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

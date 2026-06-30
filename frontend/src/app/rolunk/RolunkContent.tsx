@@ -39,7 +39,7 @@ export default function Rolunk() {
         {/* mx-auto és text-center: a szövegdoboz és a szöveg is középre kerül */}
         <div className="mb-16 md:mb-16 max-w-3xl mx-auto text-center">
           {/* Animált főcím: tracking-tight a modernebb, szűkebb betűközért */}
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}

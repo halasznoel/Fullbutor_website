@@ -21,7 +21,7 @@ export default function ContactSection() {
             className="hidden lg:block lg:w-[20%] h-[350px] xl:h-[450px] relative rounded-br-[100px] overflow-hidden shadow-2xl z-10"
           >
             <Image 
-              src="/ContactSection/baloldali.jpg"
+              src="/images/ContactSection/baloldali.jpg"
               alt="Bútor részlet bal"
               fill
               className="object-cover"
@@ -90,7 +90,7 @@ export default function ContactSection() {
             className="hidden lg:block lg:w-[20%] h-[350px] xl:h-[450px] relative overflow-hidden shadow-2xl z-10"
           >
             <Image 
-              src="/ContactSection/jobboldali.jpg"
+              src="/images/ContactSection/jobboldali.jpg"
               alt="Bútor részlet jobb"
               fill
               className="object-cover"

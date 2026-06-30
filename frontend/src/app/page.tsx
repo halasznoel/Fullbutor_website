@@ -2,7 +2,7 @@ import Hero from "./components/Hero";
 import IntroSection from "./components/IntroSection";
 import ShowcaseSection from "./components/ShowcaseSection";
 import StatementSection from "./components/StatementSection";
-import GallerySection from "./components/GallerySection"; // Javítva a név
+import GallerySection from "./components/GallerySection";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_elements_process_steps",
+  "info": {
+    "displayName": "processSteps"
+  },
+  "options": {},
+  "attributes": {
+    "stepNumber": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

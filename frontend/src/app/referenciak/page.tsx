@@ -1,5 +1,5 @@
 import ProjectGrid from "../components/ProjectGrid";
-import Footer from "../components/Footer"; // Importáljuk a Footert
+import Footer from "../components/Footer";
 
 // 1. Lekérjük a referenciákat
 async function getReferences() {

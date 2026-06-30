@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_elements_value_props",
+  "info": {
+    "displayName": "valueProps"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

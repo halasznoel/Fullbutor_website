@@ -19,21 +19,21 @@ export default function ShowcaseSection() {
         <section className="py-24 px-6">
             <div ref={targetRef} className="relative max-w-6xl mx-auto h-[600px] flex items-center justify-center">
                 <motion.img 
-                    src="/kozepso.jpg"
+                    src="/images/ShowcaseSection/kozepso.jpg"
                     alt="Középső bútor" 
                     className="absolute z-10 w-[600px] h-[800px] object-cover rounded-xl shadow-2xl"
                     style={{ scale: scaleMiddle }} 
                 />
 
                 <motion.img 
-                    src="/bal.jpg"
+                    src="/images/ShowcaseSection/bal.jpg"
                     alt="Bal oldali bútor" 
                     className="absolute z-20 w-[600px] h-[500px] mt-30 object-cover rounded-xl shadow-lg"
                     style={{ x: xLeft }} 
                 />
 
                 <motion.img 
-                    src="/jobb.jpg"
+                    src="/images/ShowcaseSection/jobb.jpg"
                     alt="Jobb oldali bútor" 
                     className="absolute z-20 w-[500px] h-[400px] -mt-18 object-cover rounded-xl shadow-lg"
                     style={{ x: xRight }} 
