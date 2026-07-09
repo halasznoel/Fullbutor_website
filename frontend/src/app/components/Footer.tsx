@@ -32,7 +32,7 @@ export default function Footer({ data }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
           
           {/* 1. Oszlop: Logó */}
-          <div className="sm:col-span-1">
+          <div className="sm:col-span-1 select-none">
             <Link href="/" className="inline-block mb-6">
               <Image 
                 src="/logo.jpg" 
@@ -46,18 +46,17 @@ export default function Footer({ data }: FooterProps) {
           </div>
 
           {/* 2. Oszlop: Menü (Bal fele) */}
-          <div>
+          <div className="select-none">
             <h4 className="text-xs font-bold tracking-[0.2em] mb-8 text-gray-400 uppercase">Menü</h4>
             <ul className="space-y-4 text-[15px] font-medium">
               <li><Link href="/rolunk" className="hover:text-gray-400 transition-colors">Rólunk</Link></li>
               <li><Link href="/szolgaltatasok" className="hover:text-gray-400 transition-colors">Szolgáltatások</Link></li>
-              <li><Link href="/kivitelezes" className="hover:text-gray-400 transition-colors">Kivitelezés</Link></li>
               <li><Link href="/referenciak" className="hover:text-gray-400 transition-colors">Referenciák</Link></li>
             </ul>
           </div>
 
           {/* 4. Oszlop: Információk */}
-          <div>
+          <div className="select-none">
             <h4 className="text-xs font-bold tracking-[0.2em] mb-8 text-gray-400 uppercase">Információk</h4>
             <ul className="space-y-4 text-[15px] font-medium">
               <li><Link href="/adatvedelem" className="hover:text-gray-400 transition-colors">Adatvédelmi tájékoztató</Link></li>
@@ -68,7 +67,8 @@ export default function Footer({ data }: FooterProps) {
 
           {/* 5. Oszlop: Közösségi média */}
           <div className="space-y-6">
-            <Link href="https://www.facebook.com/kft.fullbutor" target="_blank" className="flex items-center gap-3 group text-xs font-bold tracking-widest uppercase">
+            <h4 className="text-xs font-bold tracking-[0.2em] mb-8 text-gray-400 uppercase select-none">Elérhetőségek</h4>
+            <Link href="https://www.facebook.com/kft.fullbutor" target="_blank" className="flex items-center gap-3 group text-xs font-bold tracking-widest uppercase select-none">
               <Facebook size={18} className="hover:text-gray-400 text-white group-hover:text-gray-400" /> FACEBOOK
             </Link>
             <Link href="tel:+36301234567" className="flex items-center gap-3 group text-xs font-bold tracking-widest uppercase">
@@ -78,7 +78,7 @@ export default function Footer({ data }: FooterProps) {
         </div>
 
         {/* Alsó sor: Copyright és Extrák */}
-        <div className="pt-10 flex justify-center items-center">
+        <div className="pt-10 flex justify-center items-center select-none">
           {/* Copyright szöveg */}
           <p className="text-[13px] text-white font-medium text-center">
             © {new Date().getFullYear()}. {data?.company_name || "Full Bútor Kft."} Minden jog fenntartva.

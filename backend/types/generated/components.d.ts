@@ -1,5 +1,30 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface ElementsCards extends Struct.ComponentSchema {
+  collectionName: 'components_elements_cards';
+  info: {
+    displayName: 'cards';
+    icon: 'apps';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    foundedText: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface ElementsExperienceStat extends Struct.ComponentSchema {
+  collectionName: 'components_elements_experience_stats';
+  info: {
+    displayName: 'experienceStat';
+  };
+  attributes: {
+    iconName: Schema.Attribute.String;
+    number: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface ElementsLink extends Struct.ComponentSchema {
   collectionName: 'components_elements_links';
   info: {
@@ -20,7 +45,6 @@ export interface ElementsPartners extends Struct.ComponentSchema {
   };
   attributes: {
     logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
-    name: Schema.Attribute.String;
   };
 }
 
@@ -48,6 +72,18 @@ export interface ElementsRepeatableComponent extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsValueCards extends Struct.ComponentSchema {
+  collectionName: 'components_elements_value_cards';
+  info: {
+    displayName: 'valueCards';
+  };
+  attributes: {
+    description: Schema.Attribute.String;
+    iconName: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface ElementsValueProps extends Struct.ComponentSchema {
   collectionName: 'components_elements_value_props';
   info: {
@@ -62,10 +98,13 @@ export interface ElementsValueProps extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'elements.cards': ElementsCards;
+      'elements.experience-stat': ElementsExperienceStat;
       'elements.link': ElementsLink;
       'elements.partners': ElementsPartners;
       'elements.process-steps': ElementsProcessSteps;
       'elements.repeatable-component': ElementsRepeatableComponent;
+      'elements.value-cards': ElementsValueCards;
       'elements.value-props': ElementsValueProps;
     }
   }

@@ -639,6 +639,43 @@ export interface ApiReferenceReference extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiRolunkOldalRolunkOldal extends Struct.SingleTypeSchema {
+  collectionName: 'rolunk_oldals';
+  info: {
+    displayName: 'Rolunk oldal';
+    pluralName: 'rolunk-oldals';
+    singularName: 'rolunk-oldal';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    experienceStat: Schema.Attribute.Component<
+      'elements.experience-stat',
+      false
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::rolunk-oldal.rolunk-oldal'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    qualityDescription: Schema.Attribute.Text;
+    qualityTitle: Schema.Attribute.String;
+    story: Schema.Attribute.Component<'elements.cards', false>;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    valueCards: Schema.Attribute.Component<'elements.value-cards', true>;
+  };
+}
+
 export interface ApiServiceService extends Struct.CollectionTypeSchema {
   collectionName: 'services';
   info: {
@@ -674,7 +711,7 @@ export interface ApiServiceService extends Struct.CollectionTypeSchema {
 export interface ApiServicesPageServicesPage extends Struct.SingleTypeSchema {
   collectionName: 'services_pages';
   info: {
-    displayName: 'Services Page';
+    displayName: 'Szolgaltatasok oldal';
     pluralName: 'services-pages';
     singularName: 'services-page';
   };
@@ -695,7 +732,9 @@ export interface ApiServicesPageServicesPage extends Struct.SingleTypeSchema {
       'api::services-page.services-page'
     > &
       Schema.Attribute.Private;
+    partners: Schema.Attribute.Component<'elements.partners', true>;
     partnersSubtitle: Schema.Attribute.String;
+    processSteps: Schema.Attribute.Component<'elements.process-steps', true>;
     processSubtitle: Schema.Attribute.String;
     processTitle: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
@@ -703,6 +742,7 @@ export interface ApiServicesPageServicesPage extends Struct.SingleTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    valueProps: Schema.Attribute.Component<'elements.value-props', true>;
     valuesSubtitle: Schema.Attribute.String;
     valuesTitle: Schema.Attribute.String;
   };
@@ -1225,6 +1265,7 @@ declare module '@strapi/strapi' {
       'api::inquiry.inquiry': ApiInquiryInquiry;
       'api::project.project': ApiProjectProject;
       'api::reference.reference': ApiReferenceReference;
+      'api::rolunk-oldal.rolunk-oldal': ApiRolunkOldalRolunkOldal;
       'api::service.service': ApiServiceService;
       'api::services-page.services-page': ApiServicesPageServicesPage;
       'plugin::content-releases.release': PluginContentReleasesRelease;

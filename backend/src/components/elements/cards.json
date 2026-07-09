@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_elements_cards",
+  "info": {
+    "displayName": "cards",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "foundedText": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

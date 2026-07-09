@@ -1,0 +1,42 @@
+{
+  "kind": "singleType",
+  "collectionName": "rolunk_oldals",
+  "info": {
+    "singularName": "rolunk-oldal",
+    "pluralName": "rolunk-oldals",
+    "displayName": "Rolunk oldal"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "story": {
+      "type": "component",
+      "component": "elements.cards",
+      "repeatable": false
+    },
+    "experienceStat": {
+      "type": "component",
+      "component": "elements.experience-stat",
+      "repeatable": false
+    },
+    "valueCards": {
+      "type": "component",
+      "component": "elements.value-cards",
+      "repeatable": true
+    },
+    "qualityTitle": {
+      "type": "string"
+    },
+    "qualityDescription": {
+      "type": "text"
+    }
+  }
+}

@@ -4,7 +4,7 @@
   "info": {
     "singularName": "services-page",
     "pluralName": "services-pages",
-    "displayName": "Services Page"
+    "displayName": "Szolgaltatasok oldal"
   },
   "options": {
     "draftAndPublish": true
@@ -17,20 +17,35 @@
     "description": {
       "type": "text"
     },
-    "processSubtitle": {
-      "type": "string"
-    },
     "processTitle": {
       "type": "string"
     },
+    "processSubtitle": {
+      "type": "string"
+    },
+    "processSteps": {
+      "type": "component",
+      "component": "elements.process-steps",
+      "repeatable": true
+    },
+    "partners": {
+      "type": "component",
+      "component": "elements.partners",
+      "repeatable": true
+    },
     "partnersSubtitle": {
+      "type": "string"
+    },
+    "valuesTitle": {
       "type": "string"
     },
     "valuesSubtitle": {
       "type": "string"
     },
-    "valuesTitle": {
-      "type": "string"
+    "valueProps": {
+      "type": "component",
+      "component": "elements.value-props",
+      "repeatable": true
     },
     "ctaTitle": {
       "type": "string"

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_elements_experience_stats",
+  "info": {
+    "displayName": "experienceStat"
+  },
+  "options": {},
+  "attributes": {
+    "number": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "iconName": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

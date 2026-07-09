@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_elements_value_cards",
+  "info": {
+    "displayName": "valueCards"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "iconName": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

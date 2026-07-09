@@ -2,59 +2,64 @@
 import SzolgaltatasokContent from "./SzolgaltatasokContent";
 import Footer from "../components/Footer";
 
-// 1. Lekérjük a szolgáltatások listáját a Footerhez
-async function getServices() { // A Strapi API végpontját hívjuk meg a szolgáltatások listájának lekéréséhez
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/services`, {
+async function getServices() {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/services?populate=*`, {
     cache: 'no-store' 
-  }); // A 'no-store' opció biztosítja, hogy mindig a legfrissebb adatokat kapjuk a Strapi-tól, és ne használjon cache-t
-  return res.ok ? res.json() : { data: [] }; // Ha a lekérés sikeres, visszaadjuk a JSON adatot, különben egy üres tömböt adunk vissza
+  });
+  return res.ok ? res.json() : { data: [] };
 }
 
-// 2. Lekérjük a gyűjtőoldal testreszabható szövegeit (Single Type)
 async function getPageData() {
-  // Ez a mágikus sor bontja ki a Strapi komponenseket ÉS a bennük lévő képeket is!
-  const query = "?populate[processSteps][populate]=*&populate[partners][populate]=*&populate[valueProps][populate]=*";
-  
+  const query = "?populate[processSteps]=*&populate[partners][populate]=*&populate[valueProps]=*";
+  // Csak azt a komponenst kérjük el, ami már létezik a Strapidban, így nem kapunk 400-as hibát!
   const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/services-page${query}`, {
-    cache: 'no-store' // Kikapcsoljuk a Next.js gyorstárazását, hogy mindig a friss adat jöjjön
+    cache: 'no-store'
   });
   
-  return res.ok ? res.json() : { data: null };
+  // Ha a Strapi hibát ad vissza, azt most látni fogjuk a terminálban
+  if (!res.ok) {
+    console.error("STRAPI FETCH HIBA! Státusz kód:", res.status);
+    return { data: null };
+  }
+  
+  return res.json();
 }
 
-export default async function SzolgaltatasokPage() { // A Next.js oldal komponens, amely a szolgáltatások oldalát rendereli
-  // Párhuzamos lekérés: egyszerre indul el mindkét folyamat (gyorsabb betöltés)
+export default async function SzolgaltatasokPage() {
   const [servicesData, pageData] = await Promise.all([
     getServices(),
     getPageData()
-  ]); // A Promise.all() metódus lehetővé teszi, hogy egyszerre várjuk meg mindkét aszinkron művelet befejeződését, így optimalizálva a betöltési időt
+  ]);
 
-  // Biztonságos adatkinyerés
-  const pageFields = pageData?.data?.attributes || pageData?.data || {}; // Ha a Strapi válaszban nincs 'attributes' mező, akkor a 'data' mezőt használjuk, különben egy üres objektumot adunk vissza
-  const services = servicesData?.data || []; // Ha a Strapi válaszban nincs 'data' mező, akkor egy üres tömböt adunk vissza
-  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL; // A Strapi URL-t környezeti változóként tároljuk, így könnyen konfigurálható a fejlesztési és éles környezet között
+  // EZ A NYOMKERESŐ: Megmutatja a teljes nyers JSON-t a terminálodban !!!
+  console.log("=== RAW STRAPI DATA ===", JSON.stringify(pageData, null, 2));
+
+  // Kicsomagolás (Strapi v4 vagy v5 szerint)
+  const pageFields = pageData?.data?.attributes || pageData?.data || {};
+  const services = servicesData?.data || [];
+  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
 
   return (
     <main>
-      {/* Átadjuk a Strapiból lekért szövegeket a kliens komponensnek */}
+      {/* Átadjuk a tiszta adatokat a kliensnek */}
       <SzolgaltatasokContent 
         strapiUrl={strapiUrl}
         title={pageFields.title}
         description={pageFields.description}
         processSubtitle={pageFields.processSubtitle}
         processTitle={pageFields.processTitle}
-        processSteps={pageFields.processSteps}
-        partnersSubtitle={pageFields.partnersSubtitle}
+        processSteps={pageFields.processSteps || pageFields.process_steps}
         partners={pageFields.partners}
+        partnersSubtitle={pageFields.partnersSubtitle}
         valuesSubtitle={pageFields.valuesSubtitle}
         valuesTitle={pageFields.valuesTitle}
-        valueProps={pageFields.valueProps}
+        valueProps={pageFields.valueProps || pageFields.value_props}
         ctaTitle={pageFields.ctaTitle}
         ctaDescription={pageFields.ctaDescription}
         ctaButtonText={pageFields.ctaButtonText}
       />
       
-      <Footer services={services} strapiUrl={strapiUrl} /> {/* A Footer komponensnek átadjuk a szolgáltatások listáját és a Strapi URL-t, hogy a láblécben dinamikusan megjeleníthessük a szolgáltatásokat */}
+      <Footer services={services} strapiUrl={strapiUrl} />
     </main>
   );
 }

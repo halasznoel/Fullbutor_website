@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "hamburger-react": "^2.5.2",
+    "tailwind-hamburgers": "^1.4.0"
+  }
+}

@@ -99,40 +99,19 @@ export default function SzolgaltatasokContent({
     <Calendar key="cal" className="text-gray-900" size={24} />
   ];
 
-  // --- FALLBACK (TARTALÉK) ADATOK HA A STRAPI ÜRES LENNE ---
-  const defaultSteps = processSteps && processSteps.length > 0 ? processSteps : [
-    { stepNumber: "01", title: "Konzultáció & Felmérés", description: "Pontos helyszíni lézeres méretvétel és az Ön egyedi igényeinek részletes átbeszélése." },
-    { stepNumber: "02", title: "3D Tervezés", description: "Vizuálisan láthatóvá tesszük a bútort, mielőtt a gyártás elindulna. Nincsenek rejtett költségek." },
-    { stepNumber: "03", title: "Milliméterpontos Gyártás", description: "Modern technológia és válogatott prémium alapanyagok találkozása a saját asztalosüzemünkben." },
-    { stepNumber: "04", title: "Szakszerű Beépítés", description: "Tiszta, gyors és precíz helyszíni szerelés a saját csapatunk által, kompromisszumok nélkül." }
-  ];
-
-  const defaultPartners = partners && partners.length > 0 ? partners : [
-    { name: "Blum", logo: { url: "/images/SzolgaltatasokContent/logok/blum.png" } },
-    { name: "Egger", logo: { url: "/images/SzolgaltatasokContent/logok/egger.jpg" } },
-    { name: "Hettich", logo: { url: "/images/SzolgaltatasokContent/logok/hettich.png" } },
-    { name: "Kronospan", logo: { url: "/images/SzolgaltatasokContent/logok/kronospan.png" } }
-  ];
-
-  const defaultValueProps = valueProps && valueProps.length > 0 ? valueProps : [
-    { title: "Nincs Sablonméret", description: "Minden bútorunk milliméterre pontosan az Ön otthonának adottságaira és stílusára szabva készül." },
-    { title: "Közvetlen Kapcsolat", description: "A tulajdonos és az ügyvezető személyesen felügyeli a folyamatokat – nálunk nincs elveszett információ." },
-    { title: "Határidő Garancia", description: "Tiszteletben tartjuk az Ön idejét. A gyártási és szerelési határidőket szigorúan betartjuk." }
-  ];
-
   return (
     <section className="bg-neutral-50 pt-32 pb-24 min-h-screen overflow-hidden">
       <div className="max-w-6xl mx-auto px-6">
         
         {/* ================= SZEKCIÓ 1: DINAMIKUS FEJLÉC ================= */}
-        <div className="mb-20 md:mb-28 max-w-3xl mx-auto text-center">
+        <div className="mb-20 md:mb-28 max-w-3xl mx-auto text-center select-none">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="text-4xl md:text-6xl font-light text-gray-900 mb-6 tracking-tight"
           >
-            {title || "Szolgáltatásaink"}
+            {title}
           </motion.h1>
 
           <motion.p 
@@ -141,7 +120,7 @@ export default function SzolgaltatasokContent({
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-xl text-neutral-600 font-light leading-relaxed"
           >
-            {description || "A tervezéstől a precíz kivitelezésig minden folyamatot kézben tartunk."}
+            {description}
           </motion.p>
         </div>
 
@@ -154,11 +133,11 @@ export default function SzolgaltatasokContent({
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-xl font-bold tracking-[0.2em] uppercase text-[#B5A490]">
-              {processSubtitle || "Munkafolyamat"}
+            <span className="text-xl font-bold tracking-[0.2em] uppercase text-[#B5A490] select-none">
+              {processSubtitle}
             </span>
-            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mt-2">
-              {processTitle || "Az ötlettől a megvalósításig"}
+            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mt-2 select-none">
+              {processTitle}
             </h2>
           </motion.div>
 
@@ -169,7 +148,7 @@ export default function SzolgaltatasokContent({
             viewport={{ once: true, margin: "-100px" }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
           >
-            {defaultSteps.map((item, index) => (
+            {processSteps?.map((item, index) => (
               <motion.div
                 key={index}
                 variants={itemVariants as any}
@@ -181,12 +160,12 @@ export default function SzolgaltatasokContent({
                       {/* Védjük le, ha több lépést adnak meg a Strapiban, mint ahány ikonunk van */}
                       {processIcons[index % processIcons.length]}
                     </div>
-                    <span className="text-4xl font-black text-neutral-100 group-hover:text-[#B5A490]/10 transition-colors select-none">
+                    <span className="text-4xl font-black text-neutral-200 select-none">
                       {item.stepNumber}
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-neutral-900 mb-3">{item.title}</h3>
-                  <p className="text-sm text-neutral-500 font-light leading-relaxed">{item.description}</p>
+                  <h3 className="text-xl font-bold text-neutral-900 mb-3 select-none">{item.title}</h3>
+                  <p className="text-sm text-neutral-500 font-light leading-relaxed select-none">{item.description}</p>
                 </div>
               </motion.div>
             ))}
@@ -201,8 +180,8 @@ export default function SzolgaltatasokContent({
           transition={{ duration: 0.6 }}
           className="bg-white border border-neutral-100 rounded-3xl p-8 md:p-12 mb-28 shadow-sm text-center"
         >
-          <p className="text-md font-bold tracking-[0.2em] uppercase text-neutral-400 mb-8">
-            {partnersSubtitle || "Kizárólag piacvezető vasalatokkal és prémium anyagokkal dolgozunk"}
+          <p className="text-md font-bold tracking-[0.2em] uppercase text-neutral-400 mb-8 select-none">
+            {partnersSubtitle}
           </p>
 
           <motion.div
@@ -212,11 +191,17 @@ export default function SzolgaltatasokContent({
             viewport={{ once: true, margin: "-100px" }}
             className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-center"
           >
-            {defaultPartners.map((partner, index) => {
+            {partners?.map((partner, index) => {
               // Megállapítjuk az URL-t. Ha lokális (/) akkor nem kell Strapi URL elé.
-              const imageUrl = partner.logo.url.startsWith('/') 
-                ? partner.logo.url 
-                : `${strapiUrl}${partner.logo.url}`;
+              const logoUrl = partner.logo?.url;
+
+              console.log(`Partner: ${partner.name}, Talált kép URL:`, logoUrl);
+
+              if (!logoUrl) return null; // Ha nincs logó, ne rendereljünk semmit
+
+              const imageUrl = logoUrl.startsWith('/')
+                ? `${strapiUrl}${logoUrl}`
+                : logoUrl;
 
               return (
                 <motion.div 
@@ -224,14 +209,18 @@ export default function SzolgaltatasokContent({
                   variants={logoVariants as any}
                   className="text-2xl font-medium tracking-widest text-neutral-900 py-3 rounded-xl select-none transition-colors"
                 >
-                  <img src={imageUrl} alt={`${partner.name} logó`} className="mx-auto h-auto max-h-45 object-contain rounded-2xl" />
+                  <img 
+                    src={imageUrl} 
+                    alt={`${partner.name || 'partner'} logó`}
+                    className="mx-auto h-auto max-h-48 object-contain rounded-2xl" 
+                  />
                 </motion.div>
               );
             })}
           </motion.div>
         </motion.div>
 
-        {/* ================= SZEKCIÓ 4: AMIÉRT MINKET VÁLASZTANAK ================= */}
+        {/* ================= SZEKCIÓ 4: ÉRTÉKEINK ================= */}
         <div className="mb-28">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -240,11 +229,11 @@ export default function SzolgaltatasokContent({
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="text-xl font-bold tracking-[0.2em] uppercase text-[#B5A490]">
-              {valuesSubtitle || "Értékeink"}
+            <span className="text-xl font-bold tracking-[0.2em] uppercase text-[#B5A490] select-none">
+              {valuesSubtitle}
             </span>
-            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mt-2">
-              {valuesTitle || "Miért a Full Bútor Kft.?"}
+            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mt-2 select-none">
+              {valuesTitle}
             </h2>
           </motion.div>
 
@@ -255,9 +244,9 @@ export default function SzolgaltatasokContent({
             transition={{ duration: 0.6 }}
             className="grid grid-cols-1 md:grid-cols-3 gap-8"
           >
-            {defaultValueProps.map((prop, index) => (
-              <div key={index} className="flex gap-5 items-start p-4">
-                <div className="bg-white p-3 rounded-2xl shadow-sm border border-neutral-100 flex-shrink-0">
+            {valueProps?.map((prop, index) => (
+              <div key={index} className="flex gap-5 items-start p-4 select-none">
+                <div className="bg-white p-3 rounded-2xl shadow-sm border border-neutral-100">
                   {valueIcons[index % valueIcons.length]}
                 </div>
                 <div>
@@ -275,7 +264,7 @@ export default function SzolgaltatasokContent({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="bg-[#111111] rounded-[2.5rem] p-8 md:p-16 text-white text-center relative overflow-hidden shadow-xl"
+          className="bg-[#111111] rounded-[2.5rem] p-8 md:p-16 text-white text-center relative overflow-hidden shadow-xl select-none"
         >
           <div className="relative z-10 max-w-2xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-light tracking-tight mb-6">
