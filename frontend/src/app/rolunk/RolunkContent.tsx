@@ -1,21 +1,54 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
-import { Award, Hammer, Leaf, Clock, ShieldCheck, Handshake } from "lucide-react";
+import StrapiIcon from "../components/StrapiIcon";
+import { Award, Hammer, Clock} from "lucide-react";
 
-// Kiegészítettük az Interface-t a Strapi adatokkal
-interface RolunkContentProps {
-  title?: string;
-  description?: string;
-  story?: any;
-  experienceStat?: any;
-  valueCards?: any[];
-  qualityTitle?: string;
-  qualityDescription?: string;
+
+export interface StoryComponent {
+  id: number;
+  title: string;
+  description: string;
+  foundedText: string;
 }
 
-export default function Rolunk({title, description, story, experienceStat, valueCards, qualityTitle, qualityDescription}: RolunkContentProps) {
-  
+export interface ExperienceStatComponent {
+  id: number;
+  number: string;
+  title: string;
+  iconName: string;
+}
+
+export interface ValueCardComponent {
+  id: number;
+  title: string;
+  description: string;
+  iconName: string;
+}
+
+export interface RolunkPageAttributes {
+  title: string;
+  description: string;
+  qualityTitle: string;
+  qualityDescription: string;
+  story: StoryComponent | null;
+  experienceStat: ExperienceStatComponent | null;
+  valueCards: ValueCardComponent[];
+}
+
+const iconColors: Record<string, string> = {
+    Leaf: "text-green-600",
+    CircleUser: "text-blue-500",
+    Hammer: "text-amber-700",
+    Clock: "text-neutral-500",
+    Award: "text-purple-600",
+}
+
+
+
+export default function Rolunk(props: RolunkPageAttributes) {
+  const { title, description, story, experienceStat, valueCards, qualityTitle, qualityDescription } = props;
+
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     show: {
@@ -24,7 +57,7 @@ export default function Rolunk({title, description, story, experienceStat, value
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     show: { 
       opacity: 1, y: 0, 
@@ -66,67 +99,82 @@ export default function Rolunk({title, description, story, experienceStat, value
           className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-auto md:auto-rows-[minmax(280px,auto)]"
         >
           {/* 1. FIX KÁRTYA: Történetünk */}
-          <motion.div 
-            variants={itemVariants as any}
-            className="md:col-span-2 lg:col-span-2 md:row-span-2 bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-neutral-100 flex flex-col justify-between group"
-          >
-            <div>
-              <div className="w-12 h-12 bg-neutral-900 rounded-2xl flex items-center justify-center mb-8 transition-transform">
-                <Hammer className="text-white" size={24} />
+          {story && (
+            <motion.div
+              className="md:col-span-2 lg:col-span-2 md:row-span-2 bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-neutral-100 flex flex-col justify-between group"
+              variants={itemVariants}
+            >
+              <div>
+                <div className="w-12 h-12 bg-neutral-900 rounded-2xl flex items-center justify-center mb-8 transition-transform">
+                  <Hammer className="text-white" size={24} />
+                </div>
+                <h2 className="text-3xl font-bold text-neutral-900 mb-4">{story.title}</h2>
+                <p className="text-neutral-600 leading-relaxed font-light">
+                  {story.description}
+                </p>
               </div>
-              <h2 className="text-3xl font-bold text-neutral-900 mb-4">{story.title}</h2>
-              <p className="text-neutral-600 leading-relaxed font-light">
-                {story.description}
-              </p>
-            </div>
-            <div className="mt-8 pt-8 border-t border-neutral-300">
-              <p className="text-sm font-bold tracking-widest text-neutral-400 uppercase">
-                {story.foundedText}
-              </p>
-            </div>
-          </motion.div>
+              <div className="mt-8 pt-8 border-t border-neutral-300">
+                <p className="text-sm font-bold tracking-widest text-neutral-400 uppercase">
+                  {story.foundedText}
+                </p>
+              </div>
+            </motion.div>
+          )}
 
           {/* 2. FIX KÁRTYA: 25+ Év */}
-          <motion.div 
-            variants={itemVariants as any}
-            className="bg-[#111111] rounded-3xl p-8 shadow-sm flex flex-col justify-center text-white"
-          >
-            <Clock className="text-neutral-400 mb-4" size={28} />
-            <h3 className="text-4xl md:text-5xl font-black mb-2">{experienceStat.number}</h3>
-            <p className="text-neutral-400 font-medium">{experienceStat.title}</p>
-          </motion.div>
-  
-          {/* 3. DINAMIKUS KÁRTYÁK: .map() */}
-          {valueCards?.map((card, index) => (
-            <motion.div 
-              key={index}
-              variants={itemVariants as any}
-              className="bg-white rounded-3xl p-8 shadow-sm border border-neutral-100 flex flex-col justify-center"
+          {experienceStat && (
+            <motion.div
+              className="bg-[#111111] rounded-3xl p-8 shadow-sm flex flex-col justify-center text-white"
+              variants={itemVariants}
             >
-              <Leaf className="text-green-600 mb-4" size={28} />
-              <h3 className="text-xl font-bold text-neutral-900 mb-2">{card.title}</h3>
-              <p className="text-sm text-neutral-500 font-light">
-                {card.description}
-              </p>
+              <Clock className="text-neutral-400 mb-4" size={28} />
+              <h3 className="text-4xl md:text-5xl font-black mb-2">{experienceStat.number}</h3>
+              <p className="text-neutral-400 font-medium">{experienceStat.title}</p>
             </motion.div>
-          ))}
+          )}
+
+          {/* 3. DINAMIKUS KÁRTYÁK: .map() */}
+          {valueCards?.map((card, index) => {
+            const currentIconColor = iconColors[card.iconName || ""] || "text-neutral-600";
+          
+            return (
+              <motion.div 
+                key={card.id || index}
+                className="bg-white rounded-3xl p-8 shadow-sm border border-neutral-100 flex flex-col justify-center"
+                variants={itemVariants}
+              >
+                <StrapiIcon 
+                  name={card.iconName}
+                  className={`${currentIconColor} mb-4`}
+                  size={28}
+                />
+                <h3 className="text-xl font-bold text-neutral-900 mb-2">
+                  {card.title}
+                </h3>
+                <p className="text-sm text-neutral-500 font-light">
+                  {card.description}
+                </p>
+              </motion.div>
+            );
+          })}
 
           {/* 4. FIX KÁRTYA: Prémium Minőség (Legalsó, elnyújtott) */}
           <motion.div 
-            variants={itemVariants as any}
             className="md:col-span-3 lg:col-span-4 bg-[#b49b80]/10 rounded-3xl p-8 shadow-sm border border-[#b49b80]/20 flex flex-col md:flex-row items-start md:items-center gap-6"
+            variants={itemVariants}
           >
             <div className="bg-[#b49b80] p-4 rounded-full shrink-0">
               <Award className="text-white" size={24} />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-neutral-900 mb-2">{qualityTitle}</h3>
+              <h3 className="text-xl font-bold text-neutral-900 mb-2">
+                {qualityTitle}
+              </h3>
               <p className="text-neutral-600 font-light text-sm max-w-4xl">
                 {qualityDescription}
               </p>
             </div>
           </motion.div>
-
         </motion.div>
       </div>
     </section>
