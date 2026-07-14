@@ -1,93 +1,65 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import ContactCTA from "../../components/ContactCTA"; 
-import ImageGallery from "../../components/ImageGallery"; 
-import Footer from "../../components/Footer"; 
+"use client";
 
-interface ReferenceDetail {
-  id: number;
-  documentId: string;
-  title: string;
-  category: string;
+import { useState } from "react";
+import { motion } from "framer-motion";
+import ProjectGrid from "@/app/components/ProjectGrid";
+import ImageGallery from "@/app/referenciak/ImageGallery";
+import CustomCTA from "@/app/components/CustomCTA";
+
+interface ReferenciakContentProps {
+  title?: string;
   description?: string;
-  image: {
-    url: string;
-    alternativeText: string;
-  }[];
+  references?: any[];
+  strapiUrl?: string;
 }
 
-async function getReference(documentId: string) {
-  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
-  const res = await fetch(`${strapiUrl}/api/references/${documentId}?populate=*`, {
-    cache: 'no-store'
-  });
-
-  if (!res.ok) return null;
-  return res.json();
-}
-
-async function getServices() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/services?populate=*`, {
-    cache: 'no-store' 
-  });
-  if (!res.ok) return { data: [] };
-  return res.json();
-}
-
-export default async function ReferenceDetailPage({ params }: { params: Promise<{ documentId: string }> }) {
-  // A paraméterek kibontása (tökéletes!)
-  const { documentId } = await params;
+export default function ReferenciakContent({
+  title,
+  description,
+  references = [],
+  strapiUrl = ""
+}: ReferenciakContentProps) {
   
-  // Adatok lekérése
-  const [referenceResponse, servicesResponse] = await Promise.all([
-    getReference(documentId),
-    getServices()
-  ]);
-
-  const item: ReferenceDetail = referenceResponse?.data;
-  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL || "";
-
-  // Ha rossz URL-t írt be a user, Next.js 404-es oldalra viszi
-  if (!item) {
-    return notFound();
-  }
+  // ÁLLAPOT: Melyik projekt van éppen megnyitva? Ha null, akkor be van zárva a nézegető.
+  const [selectedProject, setSelectedProject] = useState<any | null>(null);
 
   return (
-    <main className="bg-white">
-      <div className="min-h-screen pt-32 pb-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          
-          <Link 
-            href="/referenciak"
-            className="inline-flex items-center text-sm text-gray-500 hover:text-black mb-8 transition-colors"
+    <div className="pt-32 pb-20 px-6">
+      
+      {/* FEJLÉC */}
+      <div className="max-w-7xl mx-auto mb-16 text-center">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
+          className="text-4xl md:text-6xl font-light text-gray-900 mb-6 tracking-tight"
+        >
+          {title || "Referenciáink"}
+        </motion.h1>
+        {description && (
+          <motion.p
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-gray-500 max-w-2xl mx-auto text-lg font-light leading-relaxed"
           >
-            ← Vissza a munkáinkhoz
-          </Link>
-
-          <div className="mb-10">
-            <span className="text-xs font-bold tracking-widest uppercase text-gray-400">
-              {item.category}
-            </span>
-            <h1 className="text-3xl md:text-5xl font-light text-gray-900 mt-2 mb-6">
-              {item.title}
-            </h1>
-          </div>
-
-          {/* GALÉRIA: Ez a komponens kapja meg a Strapi képeket */}
-          <ImageGallery images={item.image} strapiUrl={strapiUrl} />
-
-          <div className="prose prose-lg text-gray-600 font-light mb-12 mt-12"> 
-             <p>
-               {item.description || "Ehhez a projekthez még nem töltöttek fel részletes leírást."}
-             </p>
-          </div>
-
-          <ContactCTA />
-
-        </div>
+            {description}
+          </motion.p>
+        )}
       </div>
 
-      <Footer services={servicesResponse.data} strapiUrl={strapiUrl} />
-    </main>
+      {/* RÁCS: Megkapja a onProjectClick eseményt */}
+      <div className="max-w-7xl mx-auto">
+        <ProjectGrid 
+          items={references} 
+          strapiUrl={strapiUrl} 
+          onProjectClick={(project) => setSelectedProject(project)} 
+        />
+      </div>
+
+      {/* PRÉMIUM KÉPNÉZEGETŐ MODAL */}
+      <ImageGallery 
+        project={selectedProject} 
+        strapiUrl={strapiUrl} 
+        onClose={() => setSelectedProject(null)} 
+      />
+
+    </div>
   );
 }

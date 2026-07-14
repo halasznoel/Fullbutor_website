@@ -1,16 +1,8 @@
-import ProjectGrid from "../components/ProjectGrid";
+// src/app/referenciak/page.tsx
+import ReferenciakContent from "./[documentId]/ReferenciakContent"; // A fenti tiszta komponenst importáljuk be!
 import Footer from "../components/Footer";
 
-// 1. Lekérjük a referenciákat
-async function getReferences() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/references?populate=*`, {
-    cache: 'no-store'
-  });
-  if (!res.ok) throw new Error('Nem sikerült betölteni a referenciákat');
-  return res.json();
-}
-
-// 2. Lekérjük a szolgáltatásokat a Footerhez (hogy ne legyen hiba)
+// Szolgáltatások lekérése a Footerhez
 async function getServices() {
   const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/services?populate=*`, {
     cache: 'no-store' 
@@ -19,37 +11,47 @@ async function getServices() {
   return res.json();
 }
 
+// Referenciák oldal globális adatainak (Cím, Alcím) lekérése
+async function getPageData() {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/referenciak-oldal`, {
+    cache: 'no-store'
+  });
+  if (!res.ok) {
+    console.error("🚨 REFERENCIAK OLDAL FETCH HIBA!", res.status);
+    return { data: null };
+  }
+  return res.json();
+}
+
+// Összes egyedi referencia munka lekérése a rácshoz
+async function getReferences() {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/references?populate=*`, {
+    cache: 'no-store'
+  });
+  if (!res.ok) throw new Error('Nem sikerült betölteni a referenciákat');
+  return res.json();
+}
+
 export default async function ReferencesPage() {
-  // Párhuzamosan lekérjük a két adatot, hogy gyorsabb legyen
-  const [referencesResponse, servicesResponse] = await Promise.all([
+  const [referencesResponse, servicesResponse, pageData] = await Promise.all([
     getReferences(),
-    getServices()
+    getServices(),
+    getPageData()
   ]);
 
+  const pageFields = pageData?.data?.attributes || pageData?.data || {};
   const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL || "";
+  const references = referencesResponse?.data || [];
 
   return (
     <main className="min-h-screen bg-white">
-      <div className="pt-32 pb-20 px-6">
-        {/* FEJLÉC */}
-        <div className="max-w-7xl mx-auto mb-16 text-center">
-          <h1 className="text-4xl md:text-6xl font-light text-gray-900 mb-6 tracking-tight">
-            Konyhabútoraink
-          </h1>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg font-light">
-            Egyedi tervezésű konyhák, ahol a funkcionalitás találkozik a stílussal.
-            Nézze meg legújabb munkáinkat!
-          </p>
-        </div>
-
-        {/* RÁCS MEGJELENÍTÉSE */}
-        <div className="max-w-7xl mx-auto">
-          {/* A ProjectGrid egy kliens komponens kell legyen ("use client"), ami fogadja az adatot */}
-          <ProjectGrid items={referencesResponse.data} strapiUrl={strapiUrl} />
-        </div>
-      </div>
-
-      {/* FOOTER */}
+      {/* Átadjuk az adatokat a tiszta listázó komponensnek */}
+      <ReferenciakContent
+        title={pageFields.title}
+        description={pageFields.description}
+        references={references}
+        strapiUrl={strapiUrl}
+      />
       <Footer services={servicesResponse.data} strapiUrl={strapiUrl} />
     </main>
   );

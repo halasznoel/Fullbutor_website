@@ -23,11 +23,12 @@ export default function ContactPage() {
     visible: { 
       opacity: 1, 
       y: 0, // Felúszik a helyére
-      transition: { duration: 0.6, ease: "easeOut" } 
+      transition: { duration: 0.4, ease: "easeOut" } 
     }
   };
 
   return (
+
     <div className="min-h-screen bg-white pt-32 pb-20 px-6">
       <motion.div 
         className="max-w-6xl mx-auto"
@@ -35,14 +36,14 @@ export default function ContactPage() {
         initial="hidden"
         animate="visible"
       >
-        
-        {/* CÍM ANIMÁCIÓJA */}
-        <motion.h1 
-          variants={itemVariants as any}
-          className="text-4xl md:text-5xl font-light text-gray-900 mb-12"
-        >
-          Kapcsolatfelvétel
-        </motion.h1>
+        <div className="max-w-7xl mx-auto mb-16 text-center">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
+            className="text-4xl md:text-6xl font-light text-gray-900 mb-6 tracking-tight"
+          >
+            Kapcsolatfelvétel
+          </motion.h1>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
           

@@ -101,7 +101,7 @@ export default function SzolgaltatasokContent({
 
   return (
     <section className="bg-neutral-50 pt-32 pb-24 min-h-screen overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
         
         {/* ================= SZEKCIÓ 1: DINAMIKUS FEJLÉC ================= */}
         <div className="mb-20 md:mb-28 max-w-3xl mx-auto text-center select-none">
@@ -124,7 +124,7 @@ export default function SzolgaltatasokContent({
           </motion.p>
         </div>
 
-        {/* ================= SZEKCIÓ 2: ÍGY DOLGOZUNK ================= */}
+        {/* ================= SZEKCIÓ 2: MUNKAFOLYAMAT ================= */}
         <div className="mt-24 mb-28">
           <motion.div 
             className="text-center mb-16"
@@ -165,7 +165,7 @@ export default function SzolgaltatasokContent({
                     </span>
                   </div>
                   <h3 className="text-xl font-bold text-neutral-900 mb-3 select-none">{item.title}</h3>
-                  <p className="text-sm text-neutral-500 font-light leading-relaxed select-none">{item.description}</p>
+                  <p className="text-md text-neutral-500 font-light leading-relaxed select-none">{item.description}</p>
                 </div>
               </motion.div>
             ))}
@@ -180,7 +180,7 @@ export default function SzolgaltatasokContent({
           transition={{ duration: 0.6 }}
           className="bg-white border border-neutral-100 rounded-3xl p-8 md:p-12 mb-28 shadow-sm text-center"
         >
-          <p className="text-md font-bold tracking-[0.2em] uppercase text-neutral-400 mb-8 select-none">
+          <p className="text-xl font-bold tracking-[0.2em] uppercase text-neutral-400 mb-8 select-none">
             {partnersSubtitle}
           </p>
 
@@ -250,8 +250,8 @@ export default function SzolgaltatasokContent({
                   {valueIcons[index % valueIcons.length]}
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-neutral-900 mb-2">{prop.title}</h3>
-                  <p className="text-sm text-neutral-500 font-light leading-relaxed">{prop.description}</p>
+                  <h3 className="text-xl font-bold text-neutral-900 mb-2">{prop.title}</h3>
+                  <p className="text-md text-neutral-500 font-light leading-relaxed">{prop.description}</p>
                 </div>
               </div>
             ))}

@@ -3,7 +3,7 @@
 import { motion, Variants } from "framer-motion";
 import { Award, Hammer, Leaf, Clock, ShieldCheck, Handshake } from "lucide-react";
 
-// 1. JAVÍTÁS: Kiegészítettük az Interface-t a Strapi adatokkal
+// Kiegészítettük az Interface-t a Strapi adatokkal
 interface RolunkContentProps {
   title?: string;
   description?: string;
