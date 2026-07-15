@@ -1,45 +1,33 @@
+
+import { strapiFetch } from "@/lib/strapi";
 import RolunkContent from "./RolunkContent"; 
 import Footer from "../components/Footer";
 
-async function getServices() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/services`, {
-    cache: 'no-store' 
-  });
-  if (!res.ok) return { data: [] };
-  return res.json();
+// Típusdefiníciók (Itt adhatod meg a szigorú TS típusokat!)
+interface StrapiResponse<T> {
+  data: T;
 }
 
-async function getPageData() {
-  const query = "?populate[story]=*&populate[experienceStat]=*&populate[valueCards]=*";
-
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/rolunk-oldal${query}`, {
-    cache: 'no-store'
-  }); 
-  
-  // NYOMKÖVETÉS: Ha a Strapi hibát dob, azt most azonnal látni fogjuk a VS Code terminálban
-  if (!res.ok) {
-    console.error("RÓLUNK STRAPI FETCH HIBA! Státusz kód:", res.status);
-    return { data: null };
-  }
-  
-  const json = await res.json();
-  // Kiíratjuk a nyers adatot, hogy lásd, egyáltalán átjön-e a 'title' és a 'description'
-  console.log("=== RÓLUNK NYERS ADAT ===", JSON.stringify(json, null, 2));
-  return json; 
-}
+// 5 percig gyorsítótárazzuk a kéréseket, utána a háttérben frissül
+const fetchConfig = {
+  next: { revalidate: 0 } 
+};
 
 export default async function RolunkPage() {
-  const [servicesData, pageData] = await Promise.all([ 
-    getServices(),
-    getPageData()
+  // Párhuzamosan indítjuk a kéréseket
+  const [servicesRes, pageDataRes] = await Promise.all([
+    strapiFetch<StrapiResponse<any[]>>({ path: "services?populate=*", ...fetchConfig }),
+    strapiFetch<StrapiResponse<any>>({ path: "rolunk-oldal?populate=*", ...fetchConfig })
   ]);
 
-  const pageFields = pageData?.data?.attributes || pageData?.data || {}; 
-  const services = servicesData?.data || []; 
-  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL; 
+  const pageFields = pageDataRes?.data?.attributes || pageDataRes?.data || {};
+  const services = servicesRes?.data || [];
+
+  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
+
 
   return (
-    <main>
+    <main className="min-h-screen bg-white">
       <RolunkContent
         title={pageFields.title}
         description={pageFields.description}

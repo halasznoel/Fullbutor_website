@@ -540,6 +540,37 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiKapcsolatOldalKapcsolatOldal
+  extends Struct.SingleTypeSchema {
+  collectionName: 'kapcsolat_oldals';
+  info: {
+    displayName: 'kapcsolat oldal';
+    pluralName: 'kapcsolat-oldals';
+    singularName: 'kapcsolat-oldal';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    adatok: Schema.Attribute.Component<'elements.adatok', false>;
+    cim: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    leiras: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::kapcsolat-oldal.kapcsolat-oldal'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiReferenceReference extends Struct.CollectionTypeSchema {
   collectionName: 'references';
   info: {
@@ -1226,6 +1257,7 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::global.global': ApiGlobalGlobal;
       'api::homepage.homepage': ApiHomepageHomepage;
+      'api::kapcsolat-oldal.kapcsolat-oldal': ApiKapcsolatOldalKapcsolatOldal;
       'api::reference.reference': ApiReferenceReference;
       'api::referenciak-oldal.referenciak-oldal': ApiReferenciakOldalReferenciakOldal;
       'api::rolunk-oldal.rolunk-oldal': ApiRolunkOldalRolunkOldal;

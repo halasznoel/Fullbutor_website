@@ -1,47 +1,32 @@
-// src/app/referenciak/page.tsx
+
+import { strapiFetch } from "@/lib/strapi";
 import ReferenciakContent from "./[documentId]/ReferenciakContent"; // A fenti tiszta komponenst importáljuk be!
 import Footer from "../components/Footer";
 
-// Szolgáltatások lekérése a Footerhez
-async function getServices() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/services?populate=*`, {
-    cache: 'no-store' 
-  });
-  if (!res.ok) return { data: [] };
-  return res.json();
+// Típusdefiníciók (Itt adhatod meg a szigorú TS típusokat!)
+interface StrapiResponse<T> {
+  data: T;
 }
 
-// Referenciák oldal globális adatainak (Cím, Alcím) lekérése
-async function getPageData() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/referenciak-oldal`, {
-    cache: 'no-store'
-  });
-  if (!res.ok) {
-    console.error("🚨 REFERENCIAK OLDAL FETCH HIBA!", res.status);
-    return { data: null };
-  }
-  return res.json();
-}
-
-// Összes egyedi referencia munka lekérése a rácshoz
-async function getReferences() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/references?populate=*`, {
-    cache: 'no-store'
-  });
-  if (!res.ok) throw new Error('Nem sikerült betölteni a referenciákat');
-  return res.json();
-}
+// 5 percig gyorsítótárazzuk a kéréseket, utána a háttérben frissül
+const fetchConfig = {
+  next: { revalidate: 0 } 
+};
 
 export default async function ReferencesPage() {
-  const [referencesResponse, servicesResponse, pageData] = await Promise.all([
-    getReferences(),
-    getServices(),
-    getPageData()
+  // Párhuzamosan indítjuk a kéréseket
+  const [referencesRes, servicesRes, pageDataRes] = await Promise.all([
+    strapiFetch<StrapiResponse<any[]>>({ path: "references?populate=*", ...fetchConfig }),
+    strapiFetch<StrapiResponse<any[]>>({ path: "services?populate=*", ...fetchConfig }),
+    strapiFetch<StrapiResponse<any>>({ path: "referenciak-oldal", ...fetchConfig })
   ]);
 
-  const pageFields = pageData?.data?.attributes || pageData?.data || {};
-  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL || "";
-  const references = referencesResponse?.data || [];
+  // Biztonságos adat-kicsomagolás fallback értékekkel (ha a fetch null-t adna vissza)
+  const pageFields = pageDataRes?.data?.attributes || pageDataRes?.data || {};
+  const references = referencesRes?.data || [];
+  const services = servicesRes?.data || [];
+
+  const strapiUrl = process.env.STRAPI_API_URL || "";
 
   return (
     <main className="min-h-screen bg-white">
@@ -52,7 +37,7 @@ export default async function ReferencesPage() {
         references={references}
         strapiUrl={strapiUrl}
       />
-      <Footer services={servicesResponse.data} strapiUrl={strapiUrl} />
+      <Footer services={services} strapiUrl={strapiUrl} />
     </main>
   );
 }

@@ -47,6 +47,7 @@ export default function ImageGallery({ project, strapiUrl, onClose }: GalleryPro
   const images = Array.isArray(rawImages) ? rawImages : [rawImages];
   const safeIndex = (activeImageIndex >= 0 && activeImageIndex < images.length) ? activeImageIndex : 0;
   const currentImage = images[safeIndex];
+  const imageUrl = currentImage?.attributes?.url || currentImage?.url || "";
 
   // Billentyűzet figyelése
   useEffect(() => {
@@ -142,13 +143,13 @@ export default function ImageGallery({ project, strapiUrl, onClose }: GalleryPro
                   <motion.img
                     key={safeIndex}
                     src={
-                      currentImage.url.startsWith("/")
-                        ? `${strapiUrl}${currentImage.url}`
-                        : currentImage.url
+                      imageUrl.startsWith("/")
+                        ? `${strapiUrl}${imageUrl}`
+                        : imageUrl
                     }
-                    alt={currentImage.alternativeText || "Nagyított kép"}
+                    alt={currentImage?.attributes?.alternativeText || currentImage?.alternativeText || "Nagyított kép"}
                     // JAVÍTÁS: A képre kattintás védett, és visszaállítja a kurzort alapértelmezettre
-                    onClick={(e) => e.stopPropagation()} 
+                    onClick={(e) => e.stopPropagation()}
                     className="absolute max-w-full max-h-full object-contain rounded-2xl drop-shadow-2xl cursor-default"
                     initial={{ opacity: 0, scale: 0.98, filter: "blur(8px)" }}
                     animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}

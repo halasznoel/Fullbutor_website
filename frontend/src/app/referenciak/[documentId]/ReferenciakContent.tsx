@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import ProjectGrid from "@/app/components/ProjectGrid";
 import ImageGallery from "@/app/referenciak/ImageGallery";
-import CustomCTA from "@/app/components/CustomCTA";
 
 interface ReferenciakContentProps {
   title?: string;
@@ -13,12 +12,8 @@ interface ReferenciakContentProps {
   strapiUrl?: string;
 }
 
-export default function ReferenciakContent({
-  title,
-  description,
-  references = [],
-  strapiUrl = ""
-}: ReferenciakContentProps) {
+export default function ReferenciakContent({ title, description, references = [], strapiUrl = ""}
+  : ReferenciakContentProps) {
   
   // ÁLLAPOT: Melyik projekt van éppen megnyitva? Ha null, akkor be van zárva a nézegető.
   const [selectedProject, setSelectedProject] = useState<any | null>(null);
@@ -32,7 +27,7 @@ export default function ReferenciakContent({
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
           className="text-4xl md:text-6xl font-light text-gray-900 mb-6 tracking-tight"
         >
-          {title || "Referenciáink"}
+          {title}
         </motion.h1>
         {description && (
           <motion.p

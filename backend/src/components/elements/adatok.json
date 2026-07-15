@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_elements_adatoks",
+  "info": {
+    "displayName": "adatok"
+  },
+  "options": {},
+  "attributes": {
+    "szekhely": {
+      "type": "string"
+    },
+    "telefon": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "facebook": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

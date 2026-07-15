@@ -1,5 +1,18 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface ElementsAdatok extends Struct.ComponentSchema {
+  collectionName: 'components_elements_adatoks';
+  info: {
+    displayName: 'adatok';
+  };
+  attributes: {
+    email: Schema.Attribute.String;
+    facebook: Schema.Attribute.String;
+    szekhely: Schema.Attribute.String;
+    telefon: Schema.Attribute.String;
+  };
+}
+
 export interface ElementsCards extends Struct.ComponentSchema {
   collectionName: 'components_elements_cards';
   info: {
@@ -98,6 +111,7 @@ export interface ElementsValueProps extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'elements.adatok': ElementsAdatok;
       'elements.cards': ElementsCards;
       'elements.experience-stat': ElementsExperienceStat;
       'elements.link': ElementsLink;

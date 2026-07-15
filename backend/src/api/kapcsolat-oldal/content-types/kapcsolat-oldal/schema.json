@@ -1,0 +1,26 @@
+{
+  "kind": "singleType",
+  "collectionName": "kapcsolat_oldals",
+  "info": {
+    "singularName": "kapcsolat-oldal",
+    "pluralName": "kapcsolat-oldals",
+    "displayName": "kapcsolat oldal"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "cim": {
+      "type": "string"
+    },
+    "leiras": {
+      "type": "string"
+    },
+    "adatok": {
+      "type": "component",
+      "component": "elements.adatok",
+      "repeatable": false
+    }
+  }
+}
