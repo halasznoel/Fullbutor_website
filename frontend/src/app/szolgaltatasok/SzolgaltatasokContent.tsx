@@ -21,10 +21,13 @@ interface ProcessStep {
 }
 
 interface Partner {
-  name: string;
-  logo: {
-    url: string;
-  };
+  id?: number;
+  name?: string;
+  title?: string;
+  logo?: {
+    url?: string;
+    data?: { attributes?: { url: string }; url?: string } | { attributes?: { url: string }; url?: string }[];
+  } | null;
 }
 
 interface ValueProp {
@@ -48,6 +51,7 @@ interface SzolgaltatasokContentProps {
   ctaDescription?: string;
   ctaButtonText?: string;
 }
+
 
 export default function SzolgaltatasokContent({ 
   strapiUrl = "",
@@ -189,36 +193,43 @@ export default function SzolgaltatasokContent({
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-center"
+            className="flex flex-wrap justify-center items-center gap-8 md:gap-12"
           >
             {partners?.map((partner, index) => {
-              // Megállapítjuk az URL-t. Ha lokális (/) akkor nem kell Strapi URL elé.
-              const logoUrl = partner.logo?.url;
+              // 1. Megkeressük az URL-t a Strapi válaszban (v4, v5 és lapos struktúra lefedve)
+              const rawUrl = 
+                partner.logo?.url || 
+                (Array.isArray(partner.logo?.data) ? partner.logo?.data[0]?.attributes?.url : partner.logo?.data?.attributes?.url) ||
+                (Array.isArray(partner.logo?.data) ? partner.logo?.data[0]?.url : partner.logo?.data?.url);
 
-              console.log(`Partner: ${partner.name}, Talált kép URL:`, logoUrl);
-
-              if (!logoUrl) return null; // Ha nincs logó, ne rendereljünk semmit
-
-              const imageUrl = logoUrl.startsWith('/')
-                ? `${strapiUrl}${logoUrl}`
-                : logoUrl;
+              // 2. Ha nincs kép feltöltve, akkor üres lesz a helye (nem renderel semmit, visszalép)
+              if (!rawUrl) return null;
+              
+              // 3. Relatív URL kiegészítése a Strapi szerver címével
+              const imageUrl = rawUrl.startsWith("/")
+                ? `${strapiUrl}${rawUrl}`
+                : rawUrl;
+              
+              const partnerName = partner.name || partner.title || `Partner ${index + 1}`;
 
               return (
                 <motion.div 
-                  key={index} 
-                  variants={logoVariants as any}
-                  className="text-2xl font-medium tracking-widest text-neutral-900 py-3 rounded-xl select-none transition-colors"
+                  key={partner.id || index} 
+                  variants={logoVariants}
+                  className="py-3 rounded-xl select-none transition-colors"
                 >
                   <img 
                     src={imageUrl} 
-                    alt={`${partner.name || 'partner'} logó`}
-                    className="mx-auto h-auto max-h-48 object-contain rounded-2xl" 
+                    alt={`${partnerName} logó`}
+                    // Fix magasság, automatikus szélesség: így egységesek lesznek a logók
+                    className="h-24 md:h-36 w-auto object-contain rounded-2xl" 
                   />
-                </motion.div>
+              </motion.div>
               );
             })}
           </motion.div>
         </motion.div>
+
 
         {/* ================= SZEKCIÓ 4: ÉRTÉKEINK ================= */}
         <div className="mb-28">

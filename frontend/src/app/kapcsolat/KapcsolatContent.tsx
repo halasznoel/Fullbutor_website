@@ -3,8 +3,8 @@
 import { MapPin, Phone, Mail, FacebookIcon } from "lucide-react";
 import { motion, Variants } from "framer-motion"; // Animáció importálása
 
+
 export interface adatokComponent {
-  id: number;
   szekhely: string;
   telefon: string;
   email: string;
@@ -17,9 +17,11 @@ export interface KapcsolatPageAttributes {
   adatok: adatokComponent[] | null;
 }
 
+
 export default function KapcsolatContent(props : KapcsolatPageAttributes) {
 
   const { cim, leiras, adatok } = props;
+
 
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -79,9 +81,11 @@ export default function KapcsolatContent(props : KapcsolatPageAttributes) {
               </div>
               <div>
                 <h3 className="font-medium text-gray-900 mb-1">Székhely</h3>
-                <p className="text-gray-500 font-light">
-                  {adatok.szekhely}
-                </p>
+                  <p className="text-gray-500 font-light">
+                    <a href="https://maps.app.goo.gl/RbnCAFx7mCdRUiLU8" className="hover:text-black transition-colors" target="_blank">
+                      {adatok.szekhely}
+                    </a>
+                  </p>
               </div>
             </motion.div>
 
@@ -94,7 +98,7 @@ export default function KapcsolatContent(props : KapcsolatPageAttributes) {
                 <h3 className="font-medium text-gray-900 mb-1">Telefon</h3>
                 <p className="text-gray-500 font-light">
                   <a href="tel:+36203669687" className="hover:text-black transition-colors">
-                    +36 20 366 9687
+                    {adatok.telefon}
                   </a>
                 </p>
               </div>
@@ -107,11 +111,11 @@ export default function KapcsolatContent(props : KapcsolatPageAttributes) {
               </div>
               <div>
                 <h3 className="font-medium text-gray-900 mb-1">Email</h3>
-                <p className="text-gray-500 font-light">
-                  <a href="mailto:fullbutorkft@gmail.com" className="hover:text-black transition-colors">
-                    fullbutorkft@gmail.com
-                  </a>
-                </p>
+                  <p className="text-gray-500 font-light">
+                    <a href="mailto:fullbutorkft@gmail.com" target="_blank" className="hover:text-black transition-colors">
+                        {adatok.email}
+                    </a>
+                  </p>
               </div>
             </motion.div>
 
@@ -124,7 +128,7 @@ export default function KapcsolatContent(props : KapcsolatPageAttributes) {
                 <h3 className="font-medium text-gray-900 mb-1">Facebook</h3>
                 <p className="text-gray-500 font-light">
                   <a href="https://www.facebook.com/kft.fullbutor" target="_blank" className="hover:text-black transition-colors">
-                    Halász István
+                    {adatok.facebook}
                   </a>
                 </p>
               </div>

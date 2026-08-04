@@ -1,43 +1,30 @@
-// src/app/szolgaltatasok/page.tsx
+
+import { strapiFetch } from "@/lib/strapi";
 import SzolgaltatasokContent from "./SzolgaltatasokContent";
 import Footer from "../components/Footer";
 
-async function getServices() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/services?populate=*`, {
-    cache: 'no-store' 
-  });
-  return res.ok ? res.json() : { data: [] };
+// Típusdefiníciók (Itt adhatod meg a szigorú TS típusokat!)
+interface StrapiResponse<T> {
+  data: T;
 }
 
-async function getPageData() {
-  const query = "?populate[processSteps]=*&populate[partners][populate]=*&populate[valueProps]=*";
-  // Csak azt a komponenst kérjük el, ami már létezik a Strapidban, így nem kapunk 400-as hibát!
-  const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/services-page${query}`, {
-    cache: 'no-store'
-  });
-  
-  // Ha a Strapi hibát ad vissza, azt most látni fogjuk a terminálban
-  if (!res.ok) {
-    console.error("STRAPI FETCH HIBA! Státusz kód:", res.status);
-    return { data: null };
-  }
-  
-  return res.json();
-}
+// 5 percig gyorsítótárazzuk a kéréseket, utána a háttérben frissül
+const fetchConfig = {
+  next: { revalidate: 0 } 
+};
 
 export default async function SzolgaltatasokPage() {
-  const [servicesData, pageData] = await Promise.all([
-    getServices(),
-    getPageData()
-  ]);
+  // Párhuzamosan indítjuk a kéréseket
+    const pageFetchPath = "services-page?populate[partners][populate]=logo&populate[processSteps][populate]=*&populate[valueProps][populate]=*";
 
-  // EZ A NYOMKERESŐ: Megmutatja a teljes nyers JSON-t a terminálodban !!!
-  console.log("=== RAW STRAPI DATA ===", JSON.stringify(pageData, null, 2));
-
-  // Kicsomagolás (Strapi v4 vagy v5 szerint)
-  const pageFields = pageData?.data?.attributes || pageData?.data || {};
-  const services = servicesData?.data || [];
-  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
+    const [servicesRes, pageDataRes] = await Promise.all([
+      strapiFetch<StrapiResponse<any[]>>({ path: "services?populate=*", ...fetchConfig }),
+      strapiFetch<StrapiResponse<any>>({ path: pageFetchPath, ...fetchConfig }),
+    ]);
+  
+    const pageFields = pageDataRes?.data?.attributes || pageDataRes?.data || {};
+    const services = servicesRes?.data || [];
+    const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
 
   return (
     <main>
