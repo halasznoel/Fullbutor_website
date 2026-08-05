@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin, Phone, Mail, FacebookIcon } from "lucide-react";
+import { MapPin, Phone, Mail, FacebookIcon } from "lucide-react"; // ikonok importálás
 import { motion, Variants } from "framer-motion"; // Animáció importálása
 
 
@@ -36,23 +36,19 @@ export default function KapcsolatContent(props : KapcsolatPageAttributes) {
 
   // Az egyes elemek mozgása (lentről fel)
   const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 30 }, // 30 pixellel lejjebb kezd
-    visible: { 
-      opacity: 1, 
-      y: 0, // Felúszik a helyére
-      transition: { duration: 0.3, ease: "easeOut" } 
-    }
+    hidden: { opacity: 0, y: 20 },
+    visible: {opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" }}
   };
 
   return (
-    <div className="min-h-screen bg-white pt-32 pb-20 px-6">
+    <section className="bg-neutral-50 py-24 min-h-screen">
       <motion.div 
         className="max-w-6xl mx-auto"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
-        <div className="max-w-7xl mx-auto mb-16 text-center">
+        <div className="max-w-7xl mx-auto mb-16 text-center select-none">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }} 
@@ -61,78 +57,77 @@ export default function KapcsolatContent(props : KapcsolatPageAttributes) {
           >
             {cim}
           </motion.h1>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
-          
-          {/* 1. ELÉRHETŐSÉGEK LISTA */}
-          <div className="space-y-8">
-            <motion.p 
+          <motion.p 
               variants={itemVariants}
               className="text-xl text-gray-600 font-light mb-8"
             >
               {leiras}
             </motion.p>
+        </div>
 
-            {/* Cím */}
-            <motion.div variants={itemVariants} className="flex items-start gap-4">
-              <div className="bg-gray-100 p-3 rounded-full text-gray-800">
-                <MapPin size={24} strokeWidth={1.5} />
-              </div>
-              <div>
-                <h3 className="font-medium text-gray-900 mb-1">Székhely</h3>
-                  <p className="text-gray-500 font-light">
-                    <a href="https://maps.app.goo.gl/RbnCAFx7mCdRUiLU8" className="hover:text-black transition-colors" target="_blank">
+        <div className="grid grid-cols-1 px-12 md:grid-cols-2 gap-6 lg:gap-20">
+          {/* 1. ELÉRHETŐSÉGEK LISTA */}
+          <div>
+            {/* Székhely */}
+            <a href="https://maps.app.goo.gl/EFonAoJRWmkSuZ3C6" target="_blank" className="group">
+              <motion.div variants={itemVariants} className="flex items-start gap-4 select-none space-y-8">
+                <div className="bg-gray-100 p-3 rounded-full text-gray-800">
+                  <MapPin size={24} strokeWidth={1.5} className="hover:text-gray-400 group-hover:text-gray-400 transition-colors"/>
+                </div>
+                <div>
+                  <h3 className="font-medium text-gray-900 group-hover:text-gray-400 transition-colors">Székhely</h3>
+                  <p className="text-gray-500 font-light group-hover:text-gray-400 transition-colors">
                       {adatok.szekhely}
-                    </a>
                   </p>
-              </div>
-            </motion.div>
+                </div>
+              </motion.div>
+            </a>
 
             {/* Telefon */}
-            <motion.div variants={itemVariants} className="flex items-start gap-4">
-              <div className="bg-gray-100 p-3 rounded-full text-gray-800">
-                <Phone size={24} strokeWidth={1.5} />
-              </div>
-              <div>
-                <h3 className="font-medium text-gray-900 mb-1">Telefon</h3>
-                <p className="text-gray-500 font-light">
-                  <a href="tel:+36203669687" className="hover:text-black transition-colors">
-                    {adatok.telefon}
-                  </a>
-                </p>
-              </div>
-            </motion.div>
+            <a href="tel:+36203669687" target="_blank" className="group">
+              <motion.div variants={itemVariants} className="flex items-start gap-4 select-none space-y-8">
+                <div className="bg-gray-100 p-3 rounded-full text-gray-800">
+                  <Phone size={24} strokeWidth={1.5} className="group-hover:text-gray-400 transition-colors"/>
+                </div>
+                <div>
+                  <h3 className="font-medium text-gray-900 group-hover:text-gray-400 transition-colors">Telefon</h3>
+                  <p className="text-gray-500 font-light group-hover:text-gray-400 transition-colors">
+                      {adatok.telefon}
+                  </p>
+                </div>
+              </motion.div>
+            </a>
 
             {/* Email */}
-            <motion.div variants={itemVariants} className="flex items-start gap-4">
-              <div className="bg-gray-100 p-3 rounded-full text-gray-800">
-                <Mail size={24} strokeWidth={1.5} />
-              </div>
-              <div>
-                <h3 className="font-medium text-gray-900 mb-1">Email</h3>
-                  <p className="text-gray-500 font-light">
-                    <a href="mailto:fullbutorkft@gmail.com" target="_blank" className="hover:text-black transition-colors">
-                        {adatok.email}
-                    </a>
-                  </p>
-              </div>
-            </motion.div>
+            <a href="mailto:fullbutorkft@gmail.com" target="_blank" className="group">
+              <motion.div variants={itemVariants} className="flex items-start gap-4 space-y-8">
+                <div className="bg-gray-100 p-3 rounded-full text-gray-800">
+                  <Mail size={24} strokeWidth={1.5} className="group-hover:text-gray-400 transition-colors"/>
+                </div>
+                <div>
+                  <h3 className="font-medium text-gray-900 select-none group-hover:text-gray-400 transition-colors">Email</h3>
+                    <p className="text-gray-500 font-light group-hover:text-gray-400 transition-colors">
+                          {adatok.email}
+                    </p>
+                </div>
+              </motion.div>
+            </a>
 
             {/* Facebook */}
-            <motion.div  variants={itemVariants} className="flex items-start gap-4">
-              <div className="bg-gray-100 p-3 rounded-full text-gray-800">
-                <FacebookIcon size={24} strokeWidth={1.5} />
-              </div>
-              <div>
-                <h3 className="font-medium text-gray-900 mb-1">Facebook</h3>
-                <p className="text-gray-500 font-light">
-                  <a href="https://www.facebook.com/kft.fullbutor" target="_blank" className="hover:text-black transition-colors">
-                    {adatok.facebook}
-                  </a>
-                </p>
-              </div>
-            </motion.div>
+            <a href="https://www.facebook.com/kft.fullbutor" target="_blank" className="group">
+              <motion.div  variants={itemVariants} className="flex items-start gap-4 select-none space-y-8">
+                <div className="bg-gray-100 p-3 rounded-full text-gray-800">
+                  <FacebookIcon size={24} strokeWidth={1.5} className="group-hover:text-gray-400 transition-colors"/>
+                </div>
+                <div>
+                  <h3 className="font-medium text-gray-900 group-hover:text-gray-400 transition-colors">Facebook</h3>
+                  <p className="text-gray-500 font-light group-hover:text-gray-400 transition-colors">
+                      {adatok.facebook}
+                  </p>
+                </div>
+              </motion.div>
+            </a>
 
           </div>
 
@@ -155,6 +150,6 @@ export default function KapcsolatContent(props : KapcsolatPageAttributes) {
 
         </div>
       </motion.div>
-    </div>
+    </section>
   );
 }

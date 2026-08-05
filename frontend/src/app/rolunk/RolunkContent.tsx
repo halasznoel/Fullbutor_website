@@ -58,15 +58,12 @@ export default function Rolunk(props: RolunkPageAttributes) {
   };
 
   const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { 
-      opacity: 1, y: 0, 
-      transition: { duration: 0.6, ease: "easeOut" }
-    }
+    hidden: {opacity: 0, y: 20 },
+    show: {opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" }}
   };
 
   return (
-    <section className="bg-neutral-50 py-24 min-h-screen">
+    <section className="bg-neutral-50 py-24 min-h-screen select-none">
       <div className="max-w-6xl mx-auto px-6">
 
         {/* --- FEJLÉC RÉSZ --- */}
@@ -114,7 +111,7 @@ export default function Rolunk(props: RolunkPageAttributes) {
                 </p>
               </div>
               <div className="mt-8 pt-8 border-t border-neutral-300">
-                <p className="text-sm font-bold tracking-widest text-neutral-400 uppercase">
+                <p className="text-md font-bold tracking-widest text-neutral-400 uppercase">
                   {story.foundedText}
                 </p>
               </div>

@@ -1,9 +1,8 @@
-// src/app/components/CustomCTA.tsx
-"use client"; // <--- EZ A LEGFONTOSABB SOR! Ezzel engedélyezzük a Framer Motiont
+"use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react"; // Importáljuk a hiányzó nyíl ikont is
+import { motion } from "framer-motion"; // animációk könyvtár
+import { ArrowRight } from "lucide-react"; // ikonok
 
 export default function CustomCTA() {
   return (

@@ -104,11 +104,11 @@ export default function SzolgaltatasokContent({
   ];
 
   return (
-    <section className="bg-neutral-50 pt-32 pb-24 min-h-screen overflow-hidden">
+    <section className="bg-neutral-50 pt-32 pb-24 min-h-screen overflow-hidden select-none">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* ================= SZEKCIÓ 1: DINAMIKUS FEJLÉC ================= */}
-        <div className="mb-20 md:mb-28 max-w-3xl mx-auto text-center select-none">
+        <div className="mb-20 md:mb-28 max-w-3xl mx-auto text-center">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -137,10 +137,10 @@ export default function SzolgaltatasokContent({
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-xl font-bold tracking-[0.2em] uppercase text-[#B5A490] select-none">
+            <span className="text-xl font-bold tracking-[0.2em] uppercase text-[#B5A490]">
               {processSubtitle}
             </span>
-            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mt-2 select-none">
+            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mt-2">
               {processTitle}
             </h2>
           </motion.div>
@@ -164,12 +164,12 @@ export default function SzolgaltatasokContent({
                       {/* Védjük le, ha több lépést adnak meg a Strapiban, mint ahány ikonunk van */}
                       {processIcons[index % processIcons.length]}
                     </div>
-                    <span className="text-4xl font-black text-neutral-200 select-none">
+                    <span className="text-4xl font-black text-neutral-200">
                       {item.stepNumber}
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-neutral-900 mb-3 select-none">{item.title}</h3>
-                  <p className="text-md text-neutral-500 font-light leading-relaxed select-none">{item.description}</p>
+                  <h3 className="text-xl font-bold text-neutral-900 mb-3">{item.title}</h3>
+                  <p className="text-md text-neutral-500 font-light leading-relaxed">{item.description}</p>
                 </div>
               </motion.div>
             ))}
@@ -184,7 +184,7 @@ export default function SzolgaltatasokContent({
           transition={{ duration: 0.6 }}
           className="bg-white border border-neutral-100 rounded-3xl p-8 md:p-12 mb-28 shadow-sm text-center"
         >
-          <p className="text-xl font-bold tracking-[0.2em] uppercase text-neutral-400 mb-8 select-none">
+          <p className="text-xl font-bold tracking-[0.2em] uppercase text-neutral-400 mb-8">
             {partnersSubtitle}
           </p>
 
@@ -216,7 +216,7 @@ export default function SzolgaltatasokContent({
                 <motion.div 
                   key={partner.id || index} 
                   variants={logoVariants}
-                  className="py-3 rounded-xl select-none transition-colors"
+                  className="py-3 rounded-xl transition-colors"
                 >
                   <img 
                     src={imageUrl} 
@@ -240,10 +240,10 @@ export default function SzolgaltatasokContent({
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="text-xl font-bold tracking-[0.2em] uppercase text-[#B5A490] select-none">
+            <span className="text-xl font-bold tracking-[0.2em] uppercase text-[#B5A490]">
               {valuesSubtitle}
             </span>
-            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mt-2 select-none">
+            <h2 className="text-3xl md:text-4xl font-light text-gray-900 mt-2">
               {valuesTitle}
             </h2>
           </motion.div>
@@ -256,7 +256,7 @@ export default function SzolgaltatasokContent({
             className="grid grid-cols-1 md:grid-cols-3 gap-8"
           >
             {valueProps?.map((prop, index) => (
-              <div key={index} className="flex gap-5 items-start p-4 select-none">
+              <div key={index} className="flex gap-5 items-start p-4">
                 <div className="bg-white p-3 rounded-2xl shadow-sm border border-neutral-100">
                   {valueIcons[index % valueIcons.length]}
                 </div>
@@ -275,7 +275,7 @@ export default function SzolgaltatasokContent({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="bg-[#111111] rounded-[2.5rem] p-8 md:p-16 text-white text-center relative overflow-hidden shadow-xl select-none"
+          className="bg-[#111111] rounded-[2.5rem] p-8 md:p-16 text-white text-center relative overflow-hidden shadow-xl"
         >
           <div className="relative z-10 max-w-2xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-light tracking-tight mb-6">
