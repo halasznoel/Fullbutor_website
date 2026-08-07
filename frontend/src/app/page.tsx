@@ -1,3 +1,6 @@
+
+import { strapiFetch } from "@/lib/strapi";
+
 import Hero from "./components/Hero"; 
 import IntroSection from "./components/IntroSection";
 import ShowcaseSection from "./components/ShowcaseSection";
@@ -7,58 +10,46 @@ import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 
 
-// Környezeti változó ellenőrzése a fájl szintjén
-const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL;
-
-async function getHomepage() {
-  if (!STRAPI_URL) return null; // Megelőzzük a "fetch failed" hibát
-  
-  try {
-    const res = await fetch(`${STRAPI_URL}/api/homepage?populate=*`, {
-      cache: 'no-store'
-    });
-    if (!res.ok) return null;
-    return res.json();
-  } catch (error) {
-    console.error("Főoldal lekérési hiba:", error);
-    return null;
-  }
+// Típusdefiníciók (Itt adhatod meg a szigorú TS típusokat!)
+interface StrapiResponse<T> {
+  data: T;
 }
 
-async function getServices() {
-  if (!STRAPI_URL) return { data: [] };
+// 5 percig gyorsítótárazzuk a kéréseket, utána a háttérben frissül
+const fetchConfig = {
+  next: { revalidate: 0 } 
+};
 
-  try {
-    const res = await fetch(`${STRAPI_URL}/api/services?populate=*`, {
-      cache: 'no-store' 
-    });
-    if (!res.ok) return { data: [] };
-    return res.json();
-  } catch (error) {
-    console.error("Szolgáltatások lekérési hiba:", error);
-    return { data: [] };
-  }
-}
-
-export default async function Home() {
-  // Párhuzamos lekérés az optimális sebességért
-  const [servicesData, homeData] = await Promise.all([
-    getServices(),
-    getHomepage()
+export default async function RolunkPage() {
+  // Párhuzamosan indítjuk a kéréseket
+  const [servicesRes, pageDataRes] = await Promise.all([
+    strapiFetch<StrapiResponse<any[]>>({ path: "services?populate=*", ...fetchConfig }),
+    strapiFetch<StrapiResponse<any>>({ path: "homepage?populate=*", ...fetchConfig })
   ]);
 
-  const services = servicesData?.data || [];
-  const heroData = homeData?.data || null;
+  const pageFields = pageDataRes?.data?.attributes || pageDataRes?.data || {};
+  const services = servicesRes?.data || [];
+
+  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
 
   return (
     <main className="min-h-screen bg-gray-50">
-      <Hero data={heroData} />
+      <Hero 
+        hero_title={pageFields.hero_title}
+        stats_number={pageFields.stats_number}
+        hero_box_right_image={pageFields.hero_box_right_image}
+        hero_image={pageFields.hero_image}
+        stats_text={pageFields.stats_text}
+        hero_box_left_text={pageFields.hero_box_left_text}
+        stats_description={pageFields.stats_description}
+        hero_left_button={pageFields.hero_left_button}
+      />
       <IntroSection />
       <ShowcaseSection />
       <StatementSection />
       <GallerySection />
       <ContactSection />
-      <Footer services={services} strapiUrl={STRAPI_URL} />
+      <Footer services={services} strapiUrl={strapiUrl} />
     </main>
   );
 }

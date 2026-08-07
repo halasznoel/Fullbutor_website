@@ -48,7 +48,6 @@ export default function ProjectGrid({ items, strapiUrl, onProjectClick }: GridPr
               visible: { opacity: 1, y: 0 }
             }}
             transition={{ duration: 0.5 }}
-            // JAVÍTÁS: <Link> helyett egy kattintható div lett
             onClick={() => onProjectClick(item)}
             className="group cursor-pointer block"
           >

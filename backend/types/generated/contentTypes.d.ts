@@ -514,16 +514,17 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    hero_box_left_image: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios'
-    >;
     hero_box_left_text: Schema.Attribute.String;
     hero_box_right_button_text: Schema.Attribute.String;
+    hero_box_right_image: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
     hero_box_right_subtitle: Schema.Attribute.String;
     hero_box_right_title: Schema.Attribute.String;
     hero_image: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios'
     >;
+    hero_left_button: Schema.Attribute.String;
     hero_title: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -532,8 +533,9 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    stats_description: Schema.Attribute.String;
     stats_number: Schema.Attribute.String;
-    stats_text: Schema.Attribute.Text;
+    stats_text: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

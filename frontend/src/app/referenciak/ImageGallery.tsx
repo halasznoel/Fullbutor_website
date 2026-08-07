@@ -5,14 +5,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import CustomCTA from "@/app/components/CustomCTA";
 
-interface ProjectData {
-  title: string;
+export interface ProjectData {
+  title?: string;
   category: string;
   description?: string;
   image: any;
 }
 
-interface GalleryProps {
+export interface GalleryProps {
   project: ProjectData | null;
   strapiUrl: string;
   onClose: () => void;

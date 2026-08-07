@@ -9,7 +9,7 @@ export default function StatementSection() {
   // Görgetés figyelése, kicsit korábban indítjuk és később fejezzük be a simább hatásért
   const { scrollYProgress } = useScroll({
     target: targetRef,
-    offset: ["start 80%", "end 20%"],
+    offset: ["start 50%", "end 40%"],
   });
 
   // --- ANIMÁCIÓK ---

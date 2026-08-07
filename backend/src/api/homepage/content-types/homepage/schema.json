@@ -24,13 +24,22 @@
         "audios"
       ]
     },
+    "hero_box_left_text": {
+      "type": "string"
+    },
+    "hero_left_button": {
+      "type": "string"
+    },
     "stats_number": {
       "type": "string"
     },
     "stats_text": {
-      "type": "text"
+      "type": "string"
     },
-    "hero_box_left_image": {
+    "stats_description": {
+      "type": "string"
+    },
+    "hero_box_right_image": {
       "type": "media",
       "multiple": false,
       "allowedTypes": [
@@ -39,9 +48,6 @@
         "videos",
         "audios"
       ]
-    },
-    "hero_box_left_text": {
-      "type": "string"
     },
     "hero_box_right_title": {
       "type": "string"

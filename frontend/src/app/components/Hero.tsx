@@ -2,32 +2,44 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-export default function Hero({ data }: { data: any }) {
-  // 1. BIZTONSÁGI CÍM
-  const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
+export interface StrapiMediaData {
+  attributes?: { url: string };
+  url?: string;
+}
 
-  // --- 1. NAGY KÉP LOGIKA ---
-  // Ellenőrizd: Strapiban 'hero_image' a neve?
-  const heroImage = data?.hero_image || null;
-  const imageUrl = heroImage?.url 
-    ? `${strapiUrl}${heroImage.url}` 
-    : "https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=2768&auto=format&fit=crop";
+export interface StrapiMedia {
+  data?: StrapiMediaData | StrapiMediaData[];
+  url?: string;
+}
 
-  // --- 2. KIS KÉP LOGIKA (ÚJ!) ---
-  const smallImageRaw = data?.hero_box_left_image || null;
-  
-  const smallImageUrl = smallImageRaw?.url
-    ? `${strapiUrl}${smallImageRaw.url}`
-    : "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=3874&auto=format&fit=crop";
-  // Debuggoláshoz:
-  console.log("Nagy kép URL:", imageUrl);
-  console.log("Kis kép URL:", smallImageUrl);
+export interface HeroPageAttributes {
+  hero_title?: string;
+  hero_box_left_text?: string;
+  hero_image?: StrapiMedia;
+  stats_number?: string;
+  hero_box_right_image?: StrapiMedia;
+  stats_text?: string;
+  strapiUrl?: string;
+  stats_description?: string;
+  hero_left_button?: string;
+}
+
+function getMediaUrl(media?: StrapiMedia | null): string | null {
+  if (!media) return null;
+  if (typeof media.url === "string" && media.url) return media.url;
+  const data = Array.isArray(media.data) ? media.data[0] : media.data;
+  if (!data) return null;
+  return data.attributes?.url || data.url || null;
+}
+
+export default function Hero(props: HeroPageAttributes) {
+  const { hero_title, hero_box_left_text, hero_box_right_image, stats_number, hero_image, stats_text, stats_description, hero_left_button, strapiUrl = "http://localhost:1337"} = props;
 
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -35,7 +47,7 @@ export default function Hero({ data }: { data: any }) {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, scale: 0.9 },
     visible: { 
       opacity: 1, 
@@ -43,6 +55,12 @@ export default function Hero({ data }: { data: any }) {
       transition: { duration: 0.6, ease: "easeOut" } 
     }
   };
+
+  const rawHeroImg = getMediaUrl(hero_image);
+  const finalHeroImg = rawHeroImg ? (rawHeroImg.startsWith("/") ? `${strapiUrl}${rawHeroImg}` : rawHeroImg) : null;
+
+  const rawRightImg = getMediaUrl(hero_box_right_image);
+  const finalRightImg = rawRightImg ? (rawRightImg.startsWith("/") ? `${strapiUrl}${rawRightImg}` : rawRightImg) : null;
 
   return (
     <section className="min-h-screen bg-[#f9f9f9] pt-24 pb-6 px-4 md:px-6 flex flex-col">
@@ -54,40 +72,35 @@ export default function Hero({ data }: { data: any }) {
       >
 
         {/* 1. BLOKK: A NAGY KÉP */}
-        <motion.div 
+        <motion.div
           variants={itemVariants}
           className="relative md:col-span-2 md:row-span-2 rounded-3xl overflow-hidden group bg-gray-100 min-h-[400px] md:min-h-auto"
         >
-          {imageUrl && (
-            <>
-              <Image
-                src={imageUrl}
-                alt="Konyhabútor inspiráció"
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105 z-0"
-                unoptimized={true}
-              />
-              <Link
-                href="/referenciak" className="absolute inset-0 z-10"></Link>
-            </>
-          )}
-          
-          <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-8 md:p-12 pointer-events-none">
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 leading-tight">
-              {data?.hero_title || "A bútor lelke \n nálunk születik..."}
-            </h1>
-            <p className="text-gray-200 text-lg md:text-xl max-w-md mb-8">
-              {data?.description || "Egyedi konyhák és bútorok tervezése, kivitelezése kompromisszumok nélkül."}
-            </p>
-            <div>
-              <Link 
-                href="/referenciak" 
-                className="inline-flex items-center gap-2 bg-white text-gray-900 px-6 py-3 rounded-full font-medium hover:bg-gray-100 transition-colors"
-              >
-                Munkáink megtekintése <ArrowRight size={20} />
-              </Link>
+          <Link href="/referenciak">
+              <>
+                <Image
+                  src={finalHeroImg}
+                  alt="Konyhabútor inspiráció"
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105 z-0"
+                  unoptimized={true}
+                />
+              </>
+            
+            <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-8 md:p-12">
+              <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 leading-tight">
+                {hero_title}
+              </h1>
+              <p className="text-gray-200 text-lg md:text-xl max-w-md mb-8">
+                {hero_box_left_text}
+              </p>
+              <div>
+                <span className="inline-flex items-center gap-2 bg-white text-gray-900 px-6 py-3 rounded-full font-medium transition-all duration-300 hover:bg-[#B5A490] hover:text-white hover:scale-105 shadow-md">
+                  {hero_left_button} <ArrowRight size={20} />
+                </span>
+              </div>
             </div>
-          </div>
+          </Link>
         </motion.div>
 
         {/* 2. BLOKK: SZÖVEGES DOBOZ */}
@@ -95,16 +108,20 @@ export default function Hero({ data }: { data: any }) {
           variants={itemVariants}
           className="relative bg-[#B5A490] rounded-3xl p-8 flex flex-col justify-center items-center text-center text-white min-h-[250px]"
         >
-          <span className="text-6xl font-bold mb-2">
-            {data?.stats_number || "15+"}
-          </span>
-          <span className="text-xl font-light opacity-90">
-             {data?.stats_text || "Év tapasztalat"}
-          </span>
-          <div className="w-12 h-1 bg-white/30 mt-6 mb-2 rounded-full"></div>
-          <p className="text-xl opacity-80 max-w-[200px]">
-            Szakértelem és precizitás minden részletben.
-          </p>
+          <Link href="/rolunk">
+            <div className="relative z-20 flex flex-col justify-end p-8 md:p-12 hover:scale-105 duration-700 transition-all">
+              <span className="text-6xl font-bold mb-2">
+                {stats_number}
+              </span>
+              <span className="text-xl font-light opacity-90">
+                 {stats_text}
+              </span>
+              <div className="w-50 h-1 bg-white/30 mt-6 mb-2 rounded-full"></div>
+              <p className="text-xl opacity-80 max-w-[200px]">
+                {stats_description}
+              </p>
+            </div>
+          </Link>
         </motion.div>
 
         {/* 3. BLOKK: KIS KÉP - Most már dinamikus! */}
@@ -112,10 +129,8 @@ export default function Hero({ data }: { data: any }) {
           variants={itemVariants}
           className="relative rounded-3xl overflow-hidden min-h-[250px] group bg-gray-100"
         >
-          {smallImageUrl && (
-            <>
               <Image
-                src={smallImageUrl}
+                src={finalRightImg}
                 alt="Irodabútor részlet"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-110 z-0"
@@ -123,10 +138,9 @@ export default function Hero({ data }: { data: any }) {
               />
               <Link
                   href="/referenciak" className="absolute inset-0 z-10"></Link>
-            </>
-          )}
+
           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-            <Link href="/referenciak" className="text-white font-medium text-lg border border-white/50 px-6 py-2 rounded-full backdrop-blur-sm">
+            <Link href="/referenciak" className="text-white backdrop-blur-sm font-medium text-lg border border-white/50 px-6 py-2 rounded-full">
               Részletek
             </Link>
           </div>
