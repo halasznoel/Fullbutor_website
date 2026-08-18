@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_elements_intro_sections",
+  "info": {
+    "displayName": "intro_section"
+  },
+  "options": {},
+  "attributes": {
+    "intro_title_first": {
+      "type": "string"
+    },
+    "intro_title_second": {
+      "type": "string"
+    },
+    "intro_description": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

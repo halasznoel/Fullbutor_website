@@ -1,0 +1,48 @@
+{
+  "collectionName": "components_elements_hero_sections",
+  "info": {
+    "displayName": "hero_section"
+  },
+  "options": {},
+  "attributes": {
+    "hero_title": {
+      "type": "string"
+    },
+    "hero_box_left_text": {
+      "type": "string"
+    },
+    "hero_left_button": {
+      "type": "string"
+    },
+    "hero_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "stats_number": {
+      "type": "string"
+    },
+    "stats_text": {
+      "type": "string"
+    },
+    "stats_description": {
+      "type": "string"
+    },
+    "hero_box_right_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  },
+  "config": {}
+}

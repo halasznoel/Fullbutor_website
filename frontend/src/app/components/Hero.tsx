@@ -74,7 +74,7 @@ export default function Hero(props: HeroPageAttributes) {
         {/* 1. BLOKK: A NAGY KÉP */}
         <motion.div
           variants={itemVariants}
-          className="relative md:col-span-2 md:row-span-2 rounded-3xl overflow-hidden group bg-gray-100 min-h-[400px] md:min-h-auto"
+          className="relative md:col-span-2 md:row-span-2 rounded-3xl overflow-hidden group bg-gray-100 min-h-100 md:min-h-auto"
         >
           <Link href="/referenciak">
               <>

@@ -5,7 +5,15 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { User, Layers, Phone } from "lucide-react";
 
-export default function IntroSection() {
+export interface IntroPageAttributes{
+  intro_title_first?: string;
+  intro_title_second?: string;
+  intro_description?: string;
+}
+
+export default function IntroSection(props: IntroPageAttributes) {
+    const { intro_title_first, intro_title_second, intro_description } = props;
+
     const targetRef = useRef(null);
   
   // A görgetés folyamatának lekérése a célpontunkhoz képest
@@ -33,22 +41,16 @@ export default function IntroSection() {
 
         {/* Főcím */}
         <motion.h2 style={{x: xLeft}} className="text-3xl md:text-5xl font-medium text-gray-900 leading-tight">
-              Minőségi egyedi bútorok
+              {intro_title_first}
         </motion.h2>
         <motion.h2 style={{x: xRight}} className="text-3xl md:text-5xl font-medium text-gray-900 leading-tight">
-              kompromisszumok nélkül
+              {intro_title_second}
         </motion.h2>
 
         {/* Szöveges leírás */}
         <div className="space-y-6 text-gray-700 font-light text-lg leading-relaxed">
           <p>
-            Legyen Ön otthonteremtő vagy felújító vásárló, aki tökéletes minőséget keres, 
-            vagy megbecsült partnerünk, aki a legújabb trendek után kutat, szeretettel várjuk, 
-            hogy betekintést nyerjen a Full Bútor Kft. munkáiba.
-          </p>
-          <p>
-            Sokéves tapasztalattal a hátunk mögött vállaljuk konyhabútorok, beépített szekrények, 
-            irodabútorok és egyéb egyedi elképzelések teljes körű tervezését és kivitelezését.
+            {intro_description}
           </p>
         </div>
 
