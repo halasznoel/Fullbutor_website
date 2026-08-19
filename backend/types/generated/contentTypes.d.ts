@@ -511,9 +511,17 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    contact_section: Schema.Attribute.Component<
+      'elements.contact-section',
+      false
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    gallery_section: Schema.Attribute.Component<
+      'elements.gallery-section',
+      false
+    >;
     hero_section: Schema.Attribute.Component<'elements.hero-section', false>;
     intro_section: Schema.Attribute.Component<'elements.intro-section', false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -525,6 +533,10 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     showcase_section: Schema.Attribute.Component<
       'elements.showcase-section',
+      false
+    >;
+    statement_section: Schema.Attribute.Component<
+      'elements.statement-section',
       false
     >;
     updatedAt: Schema.Attribute.DateTime;

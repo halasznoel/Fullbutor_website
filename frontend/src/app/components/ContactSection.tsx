@@ -5,7 +5,42 @@ import { Phone, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
-export default function ContactSection() {
+export interface StrapiMediaData {
+  attributes?: { url: string };
+  url?: string;
+}
+
+export interface StrapiMedia {
+  data?: StrapiMediaData | StrapiMediaData[];
+  url?: string;
+}
+
+export interface ContactPageAttributes{
+  contact_title?: string;
+  contact_description?: string;
+  contact_image1?: StrapiMedia;
+  contact_image2?: StrapiMedia;
+  strapiUrl?: string;
+}
+
+function getMediaUrl(media?: StrapiMedia | null): string | null {
+  if (!media) return null;
+  if (typeof media.url === "string" && media.url) return media.url;
+  const data = Array.isArray(media.data) ? media.data[0] : media.data;
+  if (!data) return null;
+  return data.attributes?.url || data.url || null;
+}
+
+export default function ContactSection(props: ContactPageAttributes) {
+
+  const { contact_title, contact_description, contact_image1, contact_image2, strapiUrl = "http://localhost:1337"} = props;
+
+  const rawContact1Img = getMediaUrl(contact_image1);
+  const finalContact1Img = rawContact1Img ? (rawContact1Img.startsWith("/") ? `${strapiUrl}${rawContact1Img}` : rawContact1Img) : null;
+
+  const rawContact2Img = getMediaUrl(contact_image2);
+  const finalContact2Img = rawContact2Img ? (rawContact2Img.startsWith("/") ? `${strapiUrl}${rawContact2Img}` : rawContact2Img) : null;
+
   return (
     // A szekció háttere és a túlcsordulás elrejtése
     <section className="bg-[#f9f9f9] py-24 overflow-hidden relative">
@@ -21,7 +56,7 @@ export default function ContactSection() {
             className="hidden lg:block lg:w-[20%] h-[350px] xl:h-[450px] relative rounded-br-[100px] overflow-hidden shadow-2xl z-10"
           >
             <Image 
-              src="/images/ContactSection/baloldali.jpg"
+              src={finalContact1Img}
               alt="Bútor részlet bal"
               fill
               className="object-cover"
@@ -38,7 +73,7 @@ export default function ContactSection() {
               viewport={{ once: true }}
               className="text-3xl md:text-5xl font-medium text-gray-900 leading-tight"
             >
-              Lépjen velünk <br /> kapcsolatba
+              {contact_title}
             </motion.h2>
 
             <motion.p 
@@ -48,9 +83,7 @@ export default function ContactSection() {
               viewport={{ once: true }}
               className="space-y-6 text-gray-700 font-light text-lg leading-relaxed"
             >
-              Büszkék vagyunk arra, hogy hosszú távú kapcsolatokat építettünk ki a bizalomra, 
-              a minőségre és a kivételes szolgáltatásra alapozva. Vegye fel velünk a kapcsolatot 
-              még ma, és tapasztalja meg a Full Bútor különbséget az Ön otthona számára!
+              {contact_description}
             </motion.p>
 
             {/* Gombok */}
@@ -71,10 +104,10 @@ export default function ContactSection() {
 
               <a 
                 href="tel:+3666424102" 
-                className="flex items-center gap-2 px-6 py-2.5 text-gray-900 hover:text-[#b5a490] hover:border-[#b5a490] transition-all *:group"
+                className="flex items-center gap-2 px-6 py-2.5 text-gray-900 hover:text-[#b5a490] transition-all *:group"
               >
-                <div className="bg-white border border-gray-900 hover:border-[#b5a490] p-3 rounded-full hover:text-[#b5a490] group-hover:border-gray-900 transition-colors">
-                  <Phone size={24} className="text-gray-900" />
+                <div className="bg-white border hover:border-[#b5a490] p-3 rounded-full hover:text-[#b5a490] transition-colors">
+                  <Phone size={24} />
                 </div>
                 +36 20 366 9687
               </a>
@@ -90,7 +123,7 @@ export default function ContactSection() {
             className="hidden lg:block lg:w-[20%] h-[350px] xl:h-[450px] relative overflow-hidden shadow-2xl z-10"
           >
             <Image 
-              src="/images/ContactSection/jobboldali.jpg"
+              src={finalContact2Img}
               alt="Bútor részlet jobb"
               fill
               className="object-cover"

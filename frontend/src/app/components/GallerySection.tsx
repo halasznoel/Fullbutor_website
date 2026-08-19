@@ -3,31 +3,80 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 
-// Az adatstruktúra bővítése: a képek mellé címeket és leírásokat rendelünk 
-const slides = [
+export interface StrapiMediaData {
+  attributes?: { url: string };
+  url?: string;
+}
+
+export interface StrapiMedia {
+  data?: StrapiMediaData | StrapiMediaData[];
+  url?: string;
+}
+
+function getMediaUrl(media?: StrapiMedia | null): string | null {
+  if (!media) return null;
+  if (typeof media.url === "string" && media.url) return media.url;
+  const data = Array.isArray(media.data) ? media.data[0] : media.data;
+  if (!data) return null;
+  return data.attributes?.url || data.url || null;
+}
+
+export interface GalleryPageAttributes {
+  first_title?: string;
+  first_description?: string;
+  first_image?: StrapiMedia;
+  second_title?: string;
+  second_description?: string;
+  second_image?: StrapiMedia;
+  third_title?: string;
+  third_description?: string;
+  third_image?: StrapiMedia;
+  fourth_title?: string;
+  fourth_description?: string;
+  fourth_image?: StrapiMedia;
+  strapiUrl?: string;
+}
+
+
+export default function GallerySection(props: GalleryPageAttributes) {
+
+  const { first_title, first_description, first_image, second_title, second_description, second_image, third_title, third_description, third_image, fourth_title, fourth_description, fourth_image, strapiUrl = "http://localhost:1337" } = props;
+
+  const rawFirstImg = getMediaUrl(first_image);
+  const finalFirstImg = rawFirstImg ? (rawFirstImg.startsWith("/") ? `${strapiUrl}${rawFirstImg}` : rawFirstImg) : null;
+
+  const rawSecondImg = getMediaUrl(second_image);
+  const finalSecondImg = rawSecondImg ? (rawSecondImg.startsWith("/") ? `${strapiUrl}${rawSecondImg}` : rawSecondImg) : null;
+
+  const rawThirdImg = getMediaUrl(third_image);
+  const finalThirdImg = rawThirdImg ? (rawThirdImg.startsWith("/") ? `${strapiUrl}${rawThirdImg}` : rawThirdImg) : null;
+
+  const rawFourthImg = getMediaUrl(fourth_image);
+  const finalFourthImg = rawFourthImg ? (rawFourthImg.startsWith("/") ? `${strapiUrl}${rawFourthImg}` : rawFourthImg) : null;
+
+  const slides = [
   {
-    src: "/images/GallerySection/nagykep1.jpg",
-    title: "Minimalista Design",
-    description: "A letisztult formák és a funkcionalitás tökéletes egyensúlya minden konyhában."
+    src: finalFirstImg || null,
+    title: first_title || "",
+    description: first_description || ""
   },
   {
-    src: "/images/GallerySection/nagykep2.jpg",
-    title: "Prémium Alapanyagok",
-    description: "Válogatott faanyagok és tartós felületek, melyek évtizedekig kiszolgálják Önt."
+    src: finalSecondImg || null,
+    title: second_title || "",
+    description: second_description || ""
   },
   {
-    src: "/images/GallerySection/nagykep3.jpg",
-    title: "Egyedi Megoldások",
-    description: "Nincs két egyforma otthon. Minden centimétert az Ön igényeihez igazítunk."
+    src: finalThirdImg || null,
+    title: third_title || "",
+    description: third_description || ""
   },
   {
-    src: "/images/GallerySection/nagykep4.jpg",
-    title: "Modern Technológia",
-    description: "Precíziós gyártási folyamatok a legapróbb részletektől a teljes kivitelezésig."
+    src: finalFourthImg || null,
+    title: fourth_title || "",
+    description: fourth_description || ""
   }
 ];
 
-export default function GallerySection() {
   const targetRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -48,7 +97,7 @@ export default function GallerySection() {
               {/* Kép háttér [cite: 32] */}
               <Image 
                 src={slide.src} 
-                alt={slide.title} 
+                alt={slide.title || "Galéria kép"} 
                 fill 
                 className="object-cover"
                 unoptimized={true}

@@ -25,6 +25,21 @@
       "type": "component",
       "component": "elements.showcase-section",
       "repeatable": false
+    },
+    "statement_section": {
+      "type": "component",
+      "component": "elements.statement-section",
+      "repeatable": false
+    },
+    "gallery_section": {
+      "type": "component",
+      "component": "elements.gallery-section",
+      "repeatable": false
+    },
+    "contact_section": {
+      "type": "component",
+      "component": "elements.contact-section",
+      "repeatable": false
     }
   }
 }

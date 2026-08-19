@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_elements_statement_sections",
+  "info": {
+    "displayName": "statement_section"
+  },
+  "options": {},
+  "attributes": {
+    "statement_title_first": {
+      "type": "string"
+    },
+    "statement_title_second": {
+      "type": "string"
+    },
+    "statement_title_third": {
+      "type": "string"
+    },
+    "statement_description": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

@@ -3,7 +3,17 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-export default function StatementSection() {
+export interface StatementPageAttributes {
+  statement_title_first?: string;
+  statement_title_second?: string;
+  statement_title_third?: string;
+  statement_description?: string;
+}
+
+export default function StatementSection(props: StatementPageAttributes) {
+
+  const { statement_title_first, statement_title_second, statement_title_third, statement_description } = props;
+
   const targetRef = useRef(null);
 
   // Görgetés figyelése, kicsit korábban indítjuk és később fejezzük be a simább hatásért
@@ -35,7 +45,7 @@ export default function StatementSection() {
         
         <div className="flex flex-col items-center justify-center">
           <h2 className="text-4xl md:text-6xl font-medium text-gray-900 leading-tight mb-2">
-            Nálunk válik
+              {statement_title_first}
           </h2>
           
           {/* FONTOS VÁLTOZÁS: 
@@ -49,7 +59,7 @@ export default function StatementSection() {
               style={{ x: xFront, opacity: opacityFront }}
               className="absolute z-20 text-gray-900 whitespace-nowrap"
             >
-              kézzelfogható minőséggé
+              {statement_title_second}
             </motion.span>
 
             {/* 2. elem: a bútor lelkét - absolute pozíció */}
@@ -58,7 +68,7 @@ export default function StatementSection() {
               style={{ x: xSoul, opacity: opacitySoul }}
               className="absolute z-10 text-gray-900 whitespace-nowrap"
             >
-              a papírra vetett vázlat
+              {statement_title_third}
             </motion.span>
           </div>
         </div>
@@ -71,7 +81,7 @@ export default function StatementSection() {
           className="space-y-6 text-gray-600 font-light text-lg max-w-2xl mx-auto leading-relaxed mt-8"
         >
           <p>
-            A Full Bútor Kft.-nél hiszünk abban, hogy egy bútor nem csupán használati tárgy, hanem az otthon karakterének meghatározója. Évtizedes tapasztalatunkkal a tervezés első vonalától az utolsó csavarig szakértelemmel kísérjük álmát.
+            {statement_description}
           </p>
         </motion.div>
       </div>

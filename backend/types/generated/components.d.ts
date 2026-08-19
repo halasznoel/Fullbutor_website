@@ -26,6 +26,23 @@ export interface ElementsCards extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsContactSection extends Struct.ComponentSchema {
+  collectionName: 'components_elements_contact_sections';
+  info: {
+    displayName: 'contact_section';
+  };
+  attributes: {
+    contact_description: Schema.Attribute.Text;
+    contact_image1: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    contact_image2: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    contact_title: Schema.Attribute.String;
+  };
+}
+
 export interface ElementsExperienceStat extends Struct.ComponentSchema {
   collectionName: 'components_elements_experience_stats';
   info: {
@@ -38,12 +55,41 @@ export interface ElementsExperienceStat extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsFooterItems extends Struct.ComponentSchema {
+  collectionName: 'components_elements_footer_items';
+  info: {
+    displayName: 'footer_items';
+  };
+  attributes: {};
+}
+
 export interface ElementsGallerySection extends Struct.ComponentSchema {
   collectionName: 'components_elements_gallery_sections';
   info: {
     displayName: 'gallery_section';
   };
-  attributes: {};
+  attributes: {
+    first_description: Schema.Attribute.Text;
+    first_image: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    first_title: Schema.Attribute.String;
+    fourth_description: Schema.Attribute.Text;
+    fourth_image: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    fourth_title: Schema.Attribute.String;
+    second_description: Schema.Attribute.Text;
+    second_image: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    second_title: Schema.Attribute.String;
+    third_description: Schema.Attribute.Text;
+    third_image: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    third_title: Schema.Attribute.String;
+  };
 }
 
 export interface ElementsHeroComponents extends Struct.ComponentSchema {
@@ -152,6 +198,19 @@ export interface ElementsShowcaseSection extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsStatementSection extends Struct.ComponentSchema {
+  collectionName: 'components_elements_statement_sections';
+  info: {
+    displayName: 'statement_section';
+  };
+  attributes: {
+    statement_description: Schema.Attribute.Text;
+    statement_title_first: Schema.Attribute.String;
+    statement_title_second: Schema.Attribute.String;
+    statement_title_third: Schema.Attribute.String;
+  };
+}
+
 export interface ElementsValueCards extends Struct.ComponentSchema {
   collectionName: 'components_elements_value_cards';
   info: {
@@ -180,7 +239,9 @@ declare module '@strapi/strapi' {
     export interface ComponentSchemas {
       'elements.adatok': ElementsAdatok;
       'elements.cards': ElementsCards;
+      'elements.contact-section': ElementsContactSection;
       'elements.experience-stat': ElementsExperienceStat;
+      'elements.footer-items': ElementsFooterItems;
       'elements.gallery-section': ElementsGallerySection;
       'elements.hero-components': ElementsHeroComponents;
       'elements.hero-section': ElementsHeroSection;
@@ -190,6 +251,7 @@ declare module '@strapi/strapi' {
       'elements.process-steps': ElementsProcessSteps;
       'elements.repeatable-component': ElementsRepeatableComponent;
       'elements.showcase-section': ElementsShowcaseSection;
+      'elements.statement-section': ElementsStatementSection;
       'elements.value-cards': ElementsValueCards;
       'elements.value-props': ElementsValueProps;
     }

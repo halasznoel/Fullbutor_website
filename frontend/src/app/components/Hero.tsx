@@ -35,7 +35,7 @@ function getMediaUrl(media?: StrapiMedia | null): string | null {
   return data.attributes?.url || data.url || null;
 }
 
-export default function Hero(props: HeroPageAttributes) {
+export default function HeroSection(props: HeroPageAttributes) {
   const { hero_title, hero_box_left_text, hero_box_right_image, stats_number, hero_image, stats_text, stats_description, hero_left_button, strapiUrl = "http://localhost:1337"} = props;
 
 

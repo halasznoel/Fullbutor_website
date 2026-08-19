@@ -60,7 +60,6 @@ export default function Footer({ data }: FooterProps) {
             <ul className="space-y-4 text-lg md:text-[15px] font-medium">
               <li><Link href="/adatvedelem" className="hover:text-gray-400 transition-colors">Adatvédelmi tájékoztató</Link></li>
               <li><Link href="/impresszum" className="hover:text-gray-400 transition-colors">Impresszum</Link></li>
-              <li><Link href="/aszf" className="hover:text-gray-400 transition-colors ">Általános Szerződési Feltételek</Link></li>
             </ul>
           </div>
 
@@ -81,6 +80,14 @@ export default function Footer({ data }: FooterProps) {
             </ul>
           </div>
 
+        </div>
+
+        {/* Alsó sor: Copyright és Extrák */}
+        <div className="flex justify-center items-center select-none">
+          {/* Copyright szöveg */}
+          <p className="text-md text-white font-medium text-center">
+            Weboldal készítés és karbantartás - <a href="https://halasznoel.netlify.app/" target="_blank" className="text-[#b5a490] hover:text-white transition-colors">Halász Noel ev.</a>
+          </p>
         </div>
 
         {/* Alsó sor: Copyright és Extrák */}

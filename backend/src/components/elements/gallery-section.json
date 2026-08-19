@@ -4,6 +4,71 @@
     "displayName": "gallery_section"
   },
   "options": {},
-  "attributes": {},
+  "attributes": {
+    "first_title": {
+      "type": "string"
+    },
+    "second_title": {
+      "type": "string"
+    },
+    "third_title": {
+      "type": "string"
+    },
+    "fourth_title": {
+      "type": "string"
+    },
+    "first_description": {
+      "type": "text"
+    },
+    "second_description": {
+      "type": "text"
+    },
+    "third_description": {
+      "type": "text"
+    },
+    "fourth_description": {
+      "type": "text"
+    },
+    "first_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "second_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "third_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "fourth_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  },
   "config": {}
 }
