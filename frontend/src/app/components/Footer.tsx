@@ -21,6 +21,11 @@ interface FooterProps {
   strapiUrl?: string;
 }
 
+const navLinks = [
+  { name: "Adatvédelmi tájékoztató", href: "/adatvedelmi-tajekoztato" },
+  { name: "Impresszum", href: "/impresszum" }
+];
+
 export default function Footer({ data }: FooterProps) {
 
   return (
@@ -58,7 +63,7 @@ export default function Footer({ data }: FooterProps) {
           <div className="select-none">
             <h4 className="text-xl md:text-lg font-bold tracking-[0.2em] mb-8 text-gray-400 uppercase">Információk</h4>
             <ul className="space-y-4 text-lg md:text-[15px] font-medium">
-              <li><Link href="/adatvedelem" className="hover:text-gray-400 transition-colors">Adatvédelmi tájékoztató</Link></li>
+              <li><Link href="/adatvedelmi-tajekoztato" className="hover:text-gray-400 transition-colors">Adatvédelmi tájékoztató</Link></li>
               <li><Link href="/impresszum" className="hover:text-gray-400 transition-colors">Impresszum</Link></li>
             </ul>
           </div>
