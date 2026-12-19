@@ -17,6 +17,7 @@
   "dependencies": {
     "@strapi/plugin-cloud": "5.67.0",
     "@strapi/plugin-users-permissions": "5.67.0",
+    "@strapi/provider-upload-cloudinary": "^5.67.0",
     "@strapi/strapi": "5.67.0",
     "pg": "8.8.0",
     "react": "^18.0.0",
@@ -37,5 +38,11 @@
   "strapi": {
     "uuid": "12af879f-4c72-432f-8e5a-27e7ea8e163b",
     "installId": "a70df83f606da5946e914674e396a796d0c6bd2b0d70605e7965f2963b01cb3d"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.1": true,
+    "@swc/core@1.16.31": true,
+    "core-js-pure@3.52.0": true
   }
 }
