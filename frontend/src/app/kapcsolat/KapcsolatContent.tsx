@@ -149,7 +149,7 @@ export default function KapcsolatContent(props: KapcsolatPageAttributes) {
 
             {/* Facebook */}
             <a
-              href="https://www.facebook.com/kft.fullbutor"
+              href="https://www.facebook.com/halasz.istvan76"
               target="_blank"
               rel="noopener noreferrer"
               className="group"
