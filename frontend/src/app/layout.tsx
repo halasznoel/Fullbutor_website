@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-// 1. Kicseréljük az Inter-t Poppins-ra
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
