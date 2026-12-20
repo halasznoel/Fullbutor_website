@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 // 2. Beállítjuk a Poppins betűtípust (vastagságok és magyar ékezetek támogatása)
 const poppins = Poppins({

@@ -1,4 +1,3 @@
-
 import { strapiFetch } from "@/lib/strapi";
 import ReferenciakContent from "./[documentId]/ReferenciakContent"; // A fenti tiszta komponenst importáljuk be!
 import Footer from "../components/Footer";
@@ -10,15 +9,24 @@ interface StrapiResponse<T> {
 
 // 5 percig gyorsítótárazzuk a kéréseket, utána a háttérben frissül
 const fetchConfig = {
-  next: { revalidate: 0 } 
+  cache: "force-cache" as const,
 };
 
 export default async function ReferencesPage() {
   // Párhuzamosan indítjuk a kéréseket
   const [referencesRes, servicesRes, pageDataRes] = await Promise.all([
-    strapiFetch<StrapiResponse<any[]>>({ path: "references?populate=*", ...fetchConfig }),
-    strapiFetch<StrapiResponse<any[]>>({ path: "services?populate=*", ...fetchConfig }),
-    strapiFetch<StrapiResponse<any>>({ path: "referenciak-oldal", ...fetchConfig })
+    strapiFetch<StrapiResponse<any[]>>({
+      path: "references?populate=*",
+      ...fetchConfig,
+    }),
+    strapiFetch<StrapiResponse<any[]>>({
+      path: "services?populate=*",
+      ...fetchConfig,
+    }),
+    strapiFetch<StrapiResponse<any>>({
+      path: "referenciak-oldal",
+      ...fetchConfig,
+    }),
   ]);
 
   // Biztonságos adat-kicsomagolás fallback értékekkel (ha a fetch null-t adna vissza)

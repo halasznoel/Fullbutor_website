@@ -1,6 +1,5 @@
-
 import { strapiFetch } from "@/lib/strapi";
-import RolunkContent from "./RolunkContent"; 
+import RolunkContent from "./RolunkContent";
 import Footer from "../components/Footer";
 
 // Típusdefiníciók (Itt adhatod meg a szigorú TS típusokat!)
@@ -10,21 +9,26 @@ interface StrapiResponse<T> {
 
 // 5 percig gyorsítótárazzuk a kéréseket, utána a háttérben frissül
 const fetchConfig = {
-  next: { revalidate: 0 } 
+  cache: "force-cache" as const,
 };
 
 export default async function RolunkPage() {
   // Párhuzamosan indítjuk a kéréseket
   const [servicesRes, pageDataRes] = await Promise.all([
-    strapiFetch<StrapiResponse<any[]>>({ path: "services?populate=*", ...fetchConfig }),
-    strapiFetch<StrapiResponse<any>>({ path: "rolunk-oldal?populate=*", ...fetchConfig })
+    strapiFetch<StrapiResponse<any[]>>({
+      path: "services?populate=*",
+      ...fetchConfig,
+    }),
+    strapiFetch<StrapiResponse<any>>({
+      path: "rolunk-oldal?populate=*",
+      ...fetchConfig,
+    }),
   ]);
 
   const pageFields = pageDataRes?.data?.attributes || pageDataRes?.data || {};
   const services = servicesRes?.data || [];
 
   const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
-
 
   return (
     <main className="min-h-screen bg-white">
@@ -36,7 +40,7 @@ export default async function RolunkPage() {
         valueCards={pageFields.valueCards}
         qualityTitle={pageFields.qualityTitle}
         qualityDescription={pageFields.qualityDescription}
-        />
+      />
       <Footer services={services} strapiUrl={strapiUrl} />
     </main>
   );

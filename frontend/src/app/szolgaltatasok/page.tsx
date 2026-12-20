@@ -1,4 +1,3 @@
-
 import { strapiFetch } from "@/lib/strapi";
 import SzolgaltatasokContent from "./SzolgaltatasokContent";
 import Footer from "../components/Footer";
@@ -10,26 +9,31 @@ interface StrapiResponse<T> {
 
 // 5 percig gyorsítótárazzuk a kéréseket, utána a háttérben frissül
 const fetchConfig = {
-  next: { revalidate: 0 } 
+  cache: "force-cache" as const,
 };
 
 export default async function SzolgaltatasokPage() {
   // Párhuzamosan indítjuk a kéréseket
-    const pageFetchPath = "services-page?populate[partners][populate]=logo&populate[processSteps][populate]=*&populate[valueProps][populate]=*";
+  const pageFetchPath =
+    "services-page?populate[partners][populate]=logo&populate[processSteps][populate]=*&populate[valueProps][populate]=*";
 
-    const [servicesRes, pageDataRes] = await Promise.all([
-      strapiFetch<StrapiResponse<any[]>>({ path: "services?populate=*", ...fetchConfig }),
-      strapiFetch<StrapiResponse<any>>({ path: pageFetchPath, ...fetchConfig }),
-    ]);
-  
-    const pageFields = pageDataRes?.data?.attributes || pageDataRes?.data || {};
-    const services = servicesRes?.data || [];
-    const strapiUrl = process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
+  const [servicesRes, pageDataRes] = await Promise.all([
+    strapiFetch<StrapiResponse<any[]>>({
+      path: "services?populate=*",
+      ...fetchConfig,
+    }),
+    strapiFetch<StrapiResponse<any>>({ path: pageFetchPath, ...fetchConfig }),
+  ]);
+
+  const pageFields = pageDataRes?.data?.attributes || pageDataRes?.data || {};
+  const services = servicesRes?.data || [];
+  const strapiUrl =
+    process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
 
   return (
     <main>
       {/* Átadjuk a tiszta adatokat a kliensnek */}
-      <SzolgaltatasokContent 
+      <SzolgaltatasokContent
         strapiUrl={strapiUrl}
         title={pageFields.title}
         description={pageFields.description}
@@ -45,7 +49,7 @@ export default async function SzolgaltatasokPage() {
         ctaDescription={pageFields.ctaDescription}
         ctaButtonText={pageFields.ctaButtonText}
       />
-      
+
       <Footer services={services} strapiUrl={strapiUrl} />
     </main>
   );

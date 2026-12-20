@@ -25,7 +25,7 @@ interface HomePageAttributes {
 }
 
 const fetchConfig = {
-  next: { revalidate: 300 },
+  cache: "force-cache" as const,
 };
 
 // --- API Lekérdezés Építő (Query Builder) ---
