@@ -1,94 +1,83 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import CustomCTA from "@/app/components/CustomCTA";
+import type { NormalizedGalleryItem } from "@/lib/references";
 
-export interface ProjectData {
-  title?: string;
-  category: string;
-  description?: string;
-  image: any;
-}
-
-export interface GalleryProps {
-  project: ProjectData | null;
-  strapiUrl: string;
+export interface ImageGalleryProps {
+  items: NormalizedGalleryItem[];
+  categoryTitle: string;
+  activeIndex: number | null;
+  onSelectIndex: (index: number) => void;
   onClose: () => void;
 }
 
-export default function ImageGallery({ project, strapiUrl, onClose }: GalleryProps) {
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
-  
-  // PRÉMIUM JAVÍTÁS (EXIT ANIMÁCIÓHOZ): 
-  // Megjegyezzük az utolsó érvényes projektet, hogy az exit animáció alatt is renderelni tudjunk adatvesztés nélkül.
-  const [frozenProject, setFrozenProject] = useState<ProjectData | null>(null);
+export default function ImageGallery({
+  items,
+  categoryTitle,
+  activeIndex,
+  onSelectIndex,
+  onClose,
+}: ImageGalleryProps) {
+  const isOpen =
+    activeIndex !== null && activeIndex >= 0 && activeIndex < items.length;
+  const currentItem = isOpen ? items[activeIndex] : null;
 
   useEffect(() => {
-    if (project) {
-      setFrozenProject(project);
-      setActiveImageIndex(0); // Új megnyitáskor az első képre ugorjunk
-      document.body.style.overflow = "hidden"; // Háttér görgetés letiltása
-    } else {
-      // Csak egy kis késleltetéssel oldjuk fel a görgetést, miután az exit animáció lefutott
-      const timer = setTimeout(() => {
-        document.body.style.overflow = "unset";
-      }, 400);
-      return () => clearTimeout(timer);
-    }
-  }, [project]);
+    if (!isOpen) return;
 
-  // Mindig a jelenleg látható vagy az éppen kilépő projekt adatait használjuk
-  const displayProject = project || frozenProject;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-  // Biztonságos kép-kicsomagolás
-  const rawImages = displayProject?.image?.data || displayProject?.image || [];
-  const images = Array.isArray(rawImages) ? rawImages : [rawImages];
-  const safeIndex = (activeImageIndex >= 0 && activeImageIndex < images.length) ? activeImageIndex : 0;
-  const currentImage = images[safeIndex];
-  const imageUrl = currentImage?.attributes?.url || currentImage?.url || "";
-
-  // Billentyűzet figyelése
-  useEffect(() => {
-    if (!project) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight") handleNext();
-      if (e.key === "ArrowLeft") handlePrev();
+    return () => {
+      document.body.style.overflow = previousOverflow || "unset";
     };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || activeIndex === null) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      } else if (e.key === "ArrowRight" && items.length > 1) {
+        onSelectIndex(activeIndex === items.length - 1 ? 0 : activeIndex + 1);
+      } else if (e.key === "ArrowLeft" && items.length > 1) {
+        onSelectIndex(activeIndex === 0 ? items.length - 1 : activeIndex - 1);
+      }
+    };
+
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [project, activeImageIndex, images]);
-
-  if (!displayProject || !currentImage) return null;
+  }, [isOpen, activeIndex, items.length, onClose, onSelectIndex]);
 
   const handlePrev = () => {
-    setActiveImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+    if (activeIndex === null || items.length <= 1) return;
+    onSelectIndex(activeIndex === 0 ? items.length - 1 : activeIndex - 1);
   };
 
   const handleNext = () => {
-    setActiveImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+    if (activeIndex === null || items.length <= 1) return;
+    onSelectIndex(activeIndex === items.length - 1 ? 0 : activeIndex + 1);
   };
 
   return (
     <AnimatePresence>
-      {/* 
-        A feltételt átírtuk 'project !== null'-ra, de a belső részek a 'displayProject'-et renderelik!
-        Ez garantálja, hogy a bezáráskor lefut az 'exit' animáció, de nem omlik össze a kód.
-      */}
-      {project !== null && (
+      {isOpen && currentItem && activeIndex !== null && (
         <motion.div
+          key="image-gallery-modal"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: "easeInOut" }}
           className="fixed inset-0 z-[100] bg-[#0a0a0a]/95 backdrop-blur-xl overflow-y-auto overflow-x-hidden flex flex-col items-center cursor-pointer select-none"
-          onClick={onClose} // Bárhol a háttérre kattintva azonnal és finoman bezáródik
+          onClick={onClose}
         >
-          
-          {/* FIX BEZÁRÓ GOMB */}
           <button
+            type="button"
+            aria-label="Galéria bezárása"
             onClick={(e) => {
               e.stopPropagation();
               onClose();
@@ -98,35 +87,29 @@ export default function ImageGallery({ project, strapiUrl, onClose }: GalleryPro
             <X size={24} />
           </button>
 
-          {/* BELSŐ GÖRGETHETŐ KONTÉNER */}
           <div className="w-full flex flex-col items-center justify-start py-20 px-4 md:px-12">
-            
-            {/* SZÖVEGES FEJLÉC (Védve a kattintástól, normál kurzorral) */}
-            <div 
+            <div
               className="max-w-3xl w-full text-center mt-4 mb-12 cursor-default"
-              onClick={(e) => e.stopPropagation()} // Itt nem záródik be
+              onClick={(e) => e.stopPropagation()}
             >
               <span className="text-[#B5A490] text-lg font-bold tracking-widest uppercase mb-4 block">
-                {displayProject.category}
+                {categoryTitle}
               </span>
               <h2 className="text-4xl md:text-6xl font-light text-white mb-6 tracking-tight">
-                {displayProject.title}
+                {currentItem.title}
               </h2>
-              {displayProject.description && (
+              {currentItem.description && (
                 <p className="text-neutral-400 text-lg font-light leading-relaxed max-w-2xl mx-auto">
-                  {displayProject.description}
+                  {currentItem.description}
                 </p>
               )}
             </div>
 
-            {/* KÉP ÉS NYILAK KONTÉNERE */}
-            {/* Figyelem: Magán ezen a nagy h-[70vh] dobozon NINCS stopPropagation, 
-                így ha a kép mellett lévő üres térre kattintasz, a galéria bezáródik! */}
             <div className="relative w-full max-w-5xl h-[50vh] md:h-[65vh] flex items-center justify-center mb-6">
-              
-              {/* Balra nyíl (Megkapta a stopPropagation-t, hogy kattintásra ne csukódjon be az ablak) */}
-              {images.length > 1 && (
-                <button 
+              {items.length > 1 && (
+                <button
+                  type="button"
+                  aria-label="Előző kép"
                   onClick={(e) => {
                     e.stopPropagation();
                     handlePrev();
@@ -137,18 +120,12 @@ export default function ImageGallery({ project, strapiUrl, onClose }: GalleryPro
                 </button>
               )}
 
-              {/* ABSZOLÚT KÉP-RENDERELÉS (Kiküszöböli a flickeringet és az ugrálást) */}
               <div className="relative w-full h-full flex items-center justify-center">
                 <AnimatePresence mode="wait">
                   <motion.img
-                    key={safeIndex}
-                    src={
-                      imageUrl.startsWith("/")
-                        ? `${strapiUrl}${imageUrl}`
-                        : imageUrl
-                    }
-                    alt={currentImage?.attributes?.alternativeText || currentImage?.alternativeText || "Nagyított kép"}
-                    // JAVÍTÁS: A képre kattintás védett, és visszaállítja a kurzort alapértelmezettre
+                    key={currentItem.id}
+                    src={currentItem.imageUrl}
+                    alt={currentItem.imageAlt}
                     onClick={(e) => e.stopPropagation()}
                     className="absolute max-w-full max-h-full object-contain rounded-2xl drop-shadow-2xl cursor-default"
                     initial={{ opacity: 0, scale: 0.98, filter: "blur(8px)" }}
@@ -159,9 +136,10 @@ export default function ImageGallery({ project, strapiUrl, onClose }: GalleryPro
                 </AnimatePresence>
               </div>
 
-              {/* Jobbra nyíl */}
-              {images.length > 1 && (
-                <button 
+              {items.length > 1 && (
+                <button
+                  type="button"
+                  aria-label="Következő kép"
                   onClick={(e) => {
                     e.stopPropagation();
                     handleNext();
@@ -173,24 +151,21 @@ export default function ImageGallery({ project, strapiUrl, onClose }: GalleryPro
               )}
             </div>
 
-            {/* Képszámláló */}
-            {images.length > 1 && (
-              <div 
+            {items.length > 1 && (
+              <div
                 className="text-white/50 tracking-widest text-sm font-light mb-16 cursor-default"
                 onClick={(e) => e.stopPropagation()}
               >
-                {safeIndex + 1} / {images.length}
+                {activeIndex + 1} / {items.length}
               </div>
             )}
 
-            {/* MEGJELENÍTETT CUSTOM CTA */}
-            <div 
+            <div
               className="w-full max-w-4xl mb-10 cursor-default"
-              onClick={(e) => e.stopPropagation()} // A CTA-ra kattintva nem záródik be
+              onClick={(e) => e.stopPropagation()}
             >
               <CustomCTA />
             </div>
-
           </div>
         </motion.div>
       )}

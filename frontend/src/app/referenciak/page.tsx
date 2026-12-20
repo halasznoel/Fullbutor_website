@@ -1,49 +1,53 @@
 import { strapiFetch } from "@/lib/strapi";
-import ReferenciakContent from "./[documentId]/ReferenciakContent"; // A fenti tiszta komponenst importáljuk be!
+import {
+  normalizeCategoryCard,
+  type ReferenceCategory,
+  type ReferenciakOldalData,
+  type StrapiResponse,
+  type StrapiSection,
+} from "@/lib/references";
+import ReferenciakContent from "./[documentId]/ReferenciakContent";
 import Footer from "../components/Footer";
 
-// Típusdefiníciók (Itt adhatod meg a szigorú TS típusokat!)
-interface StrapiResponse<T> {
-  data: T;
-}
-
-// 5 percig gyorsítótárazzuk a kéréseket, utána a háttérben frissül
 const fetchConfig = {
   cache: "force-cache" as const,
 };
 
+const REFERENCES_QUERY =
+  "references?populate[borito_kep]=true&populate[kategoria][populate][kategoria_kep]=true&sort=cim:asc&pagination[pageSize]=100";
+
 export default async function ReferencesPage() {
-  // Párhuzamosan indítjuk a kéréseket
   const [referencesRes, servicesRes, pageDataRes] = await Promise.all([
-    strapiFetch<StrapiResponse<any[]>>({
-      path: "references?populate=*",
+    strapiFetch<StrapiResponse<ReferenceCategory[]>>({
+      path: REFERENCES_QUERY,
       ...fetchConfig,
     }),
-    strapiFetch<StrapiResponse<any[]>>({
+    strapiFetch<StrapiResponse<StrapiSection[]>>({
       path: "services?populate=*",
       ...fetchConfig,
     }),
-    strapiFetch<StrapiResponse<any>>({
+    strapiFetch<StrapiResponse<ReferenciakOldalData>>({
       path: "referenciak-oldal",
       ...fetchConfig,
     }),
   ]);
 
-  // Biztonságos adat-kicsomagolás fallback értékekkel (ha a fetch null-t adna vissza)
-  const pageFields = pageDataRes?.data?.attributes || pageDataRes?.data || {};
-  const references = referencesRes?.data || [];
-  const services = servicesRes?.data || [];
+  const pageFields = pageDataRes?.data?.attributes ?? pageDataRes?.data ?? {};
+  const rawCategories = referencesRes?.data ?? [];
+  const services = servicesRes?.data ?? [];
+  const strapiUrl =
+    process.env.NEXT_PUBLIC_STRAPI_URL ?? process.env.STRAPI_API_URL ?? "";
 
-  const strapiUrl = process.env.STRAPI_API_URL || "";
+  const categories = rawCategories
+    .filter((cat) => Boolean(cat.documentId))
+    .map((cat) => normalizeCategoryCard(cat, strapiUrl));
 
   return (
     <main className="min-h-screen bg-white">
-      {/* Átadjuk az adatokat a tiszta listázó komponensnek */}
       <ReferenciakContent
-        title={pageFields.title}
-        description={pageFields.description}
-        references={references}
-        strapiUrl={strapiUrl}
+        title={pageFields.title ?? "Munkáink"}
+        description={pageFields.description ?? ""}
+        categories={categories}
       />
       <Footer services={services} strapiUrl={strapiUrl} />
     </main>
