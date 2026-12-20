@@ -141,7 +141,8 @@ export interface ElementsKategoriak extends Struct.ComponentSchema {
   attributes: {
     cim: Schema.Attribute.String;
     kategoria_kep: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios'
+      'images' | 'files' | 'videos' | 'audios',
+      true
     >;
     kategoria_leiras: Schema.Attribute.String;
   };
