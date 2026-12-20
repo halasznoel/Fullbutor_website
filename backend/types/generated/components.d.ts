@@ -133,6 +133,20 @@ export interface ElementsIntroSection extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsKategoriak extends Struct.ComponentSchema {
+  collectionName: 'components_elements_kategoriaks';
+  info: {
+    displayName: 'kategoriak';
+  };
+  attributes: {
+    cim: Schema.Attribute.String;
+    kategoria_kep: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    kategoria_leiras: Schema.Attribute.String;
+  };
+}
+
 export interface ElementsLink extends Struct.ComponentSchema {
   collectionName: 'components_elements_links';
   info: {
@@ -235,7 +249,7 @@ export interface ElementsValueProps extends Struct.ComponentSchema {
 }
 
 declare module '@strapi/strapi' {
-  export module Public {
+  export namespace Public {
     export interface ComponentSchemas {
       'elements.adatok': ElementsAdatok;
       'elements.cards': ElementsCards;
@@ -246,6 +260,7 @@ declare module '@strapi/strapi' {
       'elements.hero-components': ElementsHeroComponents;
       'elements.hero-section': ElementsHeroSection;
       'elements.intro-section': ElementsIntroSection;
+      'elements.kategoriak': ElementsKategoriak;
       'elements.link': ElementsLink;
       'elements.partners': ElementsPartners;
       'elements.process-steps': ElementsProcessSteps;

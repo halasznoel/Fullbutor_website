@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_elements_kategoriaks",
+  "info": {
+    "displayName": "kategoriak"
+  },
+  "options": {},
+  "attributes": {
+    "cim": {
+      "type": "string"
+    },
+    "kategoria_leiras": {
+      "type": "string"
+    },
+    "kategoria_kep": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  },
+  "config": {}
+}
